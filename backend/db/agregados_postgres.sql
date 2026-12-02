@@ -1,5 +1,5 @@
--- Modo Postgres puro (Render): materialized views atualizadas pelo worker de ingestão
--- (pipeline/aggregate.py, a cada 10 min). Mesmos nomes e colunas do modo Timescale.
+-- Modo Postgres puro (Neon, na Vercel): materialized views atualizadas após cada coleta
+-- (pipeline/aggregate.py, chamado por pipeline/tarefas.py). Mesmos nomes e colunas do modo Timescale.
 CREATE MATERIALIZED VIEW IF NOT EXISTS leituras_hora AS
 SELECT date_trunc('hour', medido_em) AS hora, sensor_id, metrica,
        avg(valor) AS media, max(valor) AS maximo, count(*) AS n

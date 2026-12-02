@@ -1,7 +1,8 @@
 """Agregações por hora e por dia.
 
 - TimescaleDB: continuous aggregates se atualizam sozinhos (políticas no schema).
-- Postgres puro (Render): o worker chama `atualizar()` a cada 10 min.
+- Postgres puro (Neon, na Vercel): `pipeline.tarefas.pos_processar` chama `atualizar()`
+  após cada coleta.
 """
 from sqlalchemy import text
 

@@ -1,0 +1,16 @@
+# Dependências da função serverless na Vercel (o backend completo, para Docker/local, está em
+# backend/pyproject.toml). Ficam de fora o que exige processo permanente ou estoura o limite de
+# tamanho da função: statsforecast (numba), statsmodels (scipy), APScheduler e Telethon.
+# A previsão usa o fallback em numpy (Holt amortecido) e o PDF omite só a decomposição STL.
+fastapi>=0.115
+pydantic>=2.7
+pydantic-settings>=2.3
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+httpx>=0.27
+paho-mqtt>=2.1
+google-genai>=1.0
+numpy>=1.26
+pandas>=2.2
+reportlab>=4.2
+matplotlib>=3.8

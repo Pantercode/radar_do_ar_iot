@@ -16,7 +16,8 @@ Sensores públicos + ESP32 próprio → pipeline em Python → API em tempo real
 ![Postgres](https://img.shields.io/badge/Postgres-TimescaleDB-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-3.8_Flash-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![MQTT](https://img.shields.io/badge/MQTT-Mosquitto-660066?style=for-the-badge&logo=eclipsemosquitto&logoColor=white)
-![Render](https://img.shields.io/badge/Deploy-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![Custo](https://img.shields.io/badge/Custo-R%24%200-22C55E?style=for-the-badge)
 
 <br>
 
@@ -26,13 +27,13 @@ Sensores públicos + ESP32 próprio → pipeline em Python → API em tempo real
 
 | Acurácia do agente | Tokens por pergunta | Testes do harness | Números sem fonte |
 |:---:|:---:|:---:|:---:|
-| **100%** (10/10 evals) | **1 114** (meta ≤ 2 500) | **64 passando** | **0** publicados |
+| **100%** (10/10 evals) | **1 114** (meta ≤ 2 500) | **72 passando** | **0** publicados |
 
 <sub>Resultado de <code>python -m agent.evals.run_evals</code> em 01/12/2026, com Gemini real e dados fixos.</sub>
 
 <br>
 
-**[Telas](#dashboard)** · **[Celular](#responsivo)** · **[Telegram](#bot-do-telegram)** · **[Relatório PDF](#relatório-pdf-padronizado)** · **[Harness](#o-harness-do-agente-o-coração-do-projeto)** · **[Deploy](#deploy-no-render)**
+**[Telas](#dashboard)** · **[Celular](#responsivo)** · **[Telegram](#bot-do-telegram)** · **[Relatório PDF](#relatório-pdf-padronizado)** · **[Harness](#o-harness-do-agente-o-coração-do-projeto)** · **[Deploy](#deploy-na-vercel-custo-zero)**
 
 </div>
 
@@ -48,7 +49,7 @@ Sensores públicos + ESP32 próprio → pipeline em Python → API em tempo real
 - [Bot do Telegram](#bot-do-telegram)
 - [Relatório PDF padronizado](#relatório-pdf-padronizado)
 - [Rodando localmente](#rodando-localmente)
-- [Deploy no Render](#deploy-no-render)
+- [Deploy na Vercel (custo zero)](#deploy-na-vercel-custo-zero)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [API](#api)
 - [Roadmap](#roadmap)
@@ -135,14 +136,14 @@ Resumo por camada:
 | Mensageria | — | Mosquitto (local) · HiveMQ Cloud com TLS (produção) |
 | Ingestão | Python | httpx, paho-mqtt, APScheduler, Pydantic |
 | Pipeline | Python | Pydantic, numpy, pandas |
-| Banco | SQL | PostgreSQL 16 + TimescaleDB (modo Postgres puro no Render) |
+| Banco | SQL | PostgreSQL 16 + TimescaleDB local; Neon Postgres na Vercel |
 | API | Python | FastAPI, uvicorn, SQLAlchemy, WebSocket |
 | Agente | Python | google-genai (Gemini) com **harness próprio** |
 | Análise | Python | statsmodels, statsforecast, numpy, pandas |
 | Relatório | Python | ReportLab, matplotlib |
 | Telegram | Python | Telethon (MTProto) e Bot API via httpx |
 | Frontend | JavaScript | React, Vite, Tailwind, MapLibre GL, ECharts |
-| Infra | — | Docker, Docker Compose, GitHub Actions, Render |
+| Infra | — | Docker, Docker Compose, GitHub Actions, Vercel |
 
 #### Linguagens
 
@@ -153,7 +154,7 @@ Resumo por camada:
 | **JavaScript** | ES2022 + JSX | `frontend/` | dashboard |
 | **SQL** | PostgreSQL 16 | `backend/db/` | schema, hypertables, agregados contínuos |
 | **HTML/CSS** | Tailwind 3 | `frontend/` | layout e tema escuro |
-| **YAML** | — | `docker-compose.yml`, `render.yaml`, `.github/` | infraestrutura e CI |
+| **YAML/JSON** | — | `docker-compose.yml`, `vercel.json`, `.github/` | infraestrutura, deploy e CI |
 
 #### Python (backend)
 
@@ -175,7 +176,7 @@ Resumo por camada:
 | ReportLab | 5.1 | geração do PDF padronizado (Python puro) |
 | matplotlib | 3.11 | os 19 gráficos do relatório |
 | Telethon | 1.46 | bot do Telegram pela rota MTProto |
-| pytest | 9.2 | 64 testes (sem rede e sem token) |
+| pytest | 9.2 | 72 testes (sem rede e sem token) |
 | ruff | 0.17 | lint (pyflakes, pycodestyle, isort, bugbear) |
 
 #### C++ (dispositivo)
@@ -207,10 +208,10 @@ Resumo por camada:
 |---|---|
 | PostgreSQL 16 + TimescaleDB | hypertable `leituras` e agregados contínuos por hora e dia |
 | Eclipse Mosquitto 2 | broker MQTT local |
-| HiveMQ Cloud | broker MQTT com TLS em produção (o Render não expõe a porta 1883) |
+| Neon | Postgres gerenciado gratuito usado no deploy da Vercel |
 | Docker e Docker Compose | banco, broker, API, worker, frontend e simulador C++ |
 | GitHub Actions | lint, testes, build do frontend e evals do agente |
-| Render (Blueprint) | deploy: web service, background worker, static site e Postgres |
+| Vercel | deploy gratuito: site estático + função Python (`api/index.py`) + cron diário |
 
 #### APIs e fontes externas
 
@@ -405,7 +406,7 @@ Todas as imagens abaixo são capturas do app rodando com os dados de demonstraç
 
 Todo relatório segue o **Modelo padrão Radar do Ar v1.0**: **10 páginas, sempre as mesmas seções na mesma ordem**,
 código único `RDA-AAAAMMDD-XXXXXX` em todas as páginas e **19 gráficos**. Gráfico sem dados vira uma caixa tracejada,
-para o layout nunca mudar. Gerado com **ReportLab** (Python puro: igual no Windows, Linux e Render).
+para o layout nunca mudar. Gerado com **ReportLab** (Python puro: igual no Windows, Linux e Vercel).
 
  **[Baixar o relatório de exemplo (PDF)](docs/relatorio-exemplo.pdf)**
 
@@ -487,7 +488,7 @@ cd frontend && npm install && npm run dev
 
 ```bash
 cd backend
-pytest -q                                           # 64 testes, sem rede e sem token
+pytest -q                                           # 72 testes, sem rede e sem token
 python -m agent.evals.run_evals                     # Gemini real, ~11 mil tokens no total
 python -m agent.gemini_agent "Qual bairro está pior hoje?"
 ```
@@ -529,7 +530,8 @@ python -m alerts.telegram_bot --bot        # roda só o bot
 
 | Rota | Quando | Configuração |
 |---|---|---|
-| **Bot API HTTP** | padrão (Render, redes abertas) | só `TELEGRAM_TOKEN` |
+| **Webhook (Bot API)** | deploy na Vercel | `TELEGRAM_TOKEN` + `TELEGRAM_WEBHOOK_SECRET` |
+| **Bot API HTTP** (long polling) | local, redes abertas | só `TELEGRAM_TOKEN` |
 | **MTProto** (a mesma do app oficial / Unigram) | redes que bloqueiam `api.telegram.org` pelo nome | `TELEGRAM_API_ID` + `TELEGRAM_API_HASH` de [my.telegram.org/apps](https://my.telegram.org/apps) |
 
 Quem manda `/start` entra na lista de assinantes automaticamente; não é preciso descobrir chat id.
@@ -537,32 +539,80 @@ Quem manda `/start` entra na lista de assinantes automaticamente; não é precis
 
 ---
 
-## Deploy no Render
+## Deploy na Vercel (custo zero)
 
-O repositório tem um **[`render.yaml`](render.yaml)** (Blueprint): no Render, vá em **New → Blueprint** e aponte para este repositório.
+Tudo roda em planos gratuitos. O mesmo backend do ambiente local vira uma função serverless
+(`api/index.py` reexporta `backend/api/main.py`), e o site é publicado como arquivos estáticos.
 
 ```mermaid
 flowchart LR
-    subgraph RENDER["Render"]
-        FE["radar-frontend<br/><sub>Static Site</sub>"] --> API["radar-api<br/><sub>Web Service · Docker</sub>"]
-        W["⬇ radar-ingestao<br/><sub>Background Worker</sub>"]
-        API & W --> DB[(" radar-db<br/><sub>Postgres</sub>")]
+    subgraph VERCEL["Vercel (Hobby, grátis)"]
+        FE["Site estático<br/><sub>React · frontend/dist</sub>"] --> FN["Função Python<br/><sub>/api/* · FastAPI</sub>"]
     end
-    HQ["HiveMQ Cloud<br/><sub>MQTT TLS 8883</sub>"] --> W
-    ESP["ESP32"] --> HQ
+    FN --> DB[("Neon Postgres<br/><sub>Free · 0,5 GB</sub>")]
+    GH["GitHub Actions<br/><sub>a cada hora</sub>"] -- "POST /api/tarefas/coletar" --> FN
+    TG["Telegram"] -- "webhook" --> FN
+    FN --> GM["Gemini<br/><sub>free tier</sub>"]
+    FN --> OM["Open-Meteo<br/><sub>sem chave</sub>"]
 ```
 
-| Diferença no Render | Como o projeto resolve |
-|---|---|
-| Postgres do Render **não tem TimescaleDB** | `db/init.py` detecta e usa *materialized views* atualizadas pelo worker a cada 10 min |
-| Render **não expõe TCP 1883** | MQTT por broker gerenciado com TLS (HiveMQ Cloud grátis) · `MQTT_TLS=true` |
-| Disco **efêmero** | PDFs ficam no Postgres (`BYTEA`) |
-| `DATABASE_URL` vem como `postgres://` | `config.py` converte para `postgresql+psycopg://` |
-| Background worker não tem plano grátis | `radar-ingestao` usa o plano *starter* |
-| Postgres grátis expira em 30 dias | Troque para `basic-256mb` para manter |
+| Peça | Serviço gratuito | Limite do plano grátis | Como o projeto cabe |
+|---|---|---|---|
+| Site e API | **Vercel Hobby** | função Python até 500 MB e 60 s | dependências ~330 MB; PDF gerado em ~8 s |
+| Banco | **Neon Free** (integração da Vercel) | 0,5 GB | retenção automática: 150 dias de leituras, 30 dias de PDFs (~250 MB) |
+| Coleta de hora em hora | **GitHub Actions** | repositório público: ilimitado; privado: 2.000 min/mês | ~720 min/mês |
+| Coleta de reserva | **Vercel Cron** | 1x por dia no Hobby | `vercel.json` |
+| IA | **Gemini** free tier | cota diária por modelo | cadeia de modelos com disjuntor |
+| Bot | **Telegram** (webhook) | sem custo | uma função por mensagem |
 
-**Segredos pedidos na criação** (nunca vão para o Git): `GEMINI_API_KEY`, `OPENAQ_API_KEY`, `TELEGRAM_TOKEN`,
-`TELEGRAM_CHAT_ID`, `MQTT_HOST`, `MQTT_USER`, `MQTT_PASS`, `CORS_ORIGINS` (URL do frontend).
+| Diferença do ambiente local | Como o projeto resolve |
+|---|---|
+| Sem processo permanente (worker, long polling) | coleta por endpoint agendado; bot por **webhook** |
+| Sem WebSocket | o mapa atualiza a cada 60 s |
+| Sem disco gravável | traces do agente em `/tmp`; PDFs no banco (`BYTEA`) |
+| Função termina ao responder | PDF gerado **dentro** da requisição |
+| Neon sem agregados contínuos do Timescale | `db/init.py` usa Postgres puro + *materialized views* |
+| Sem broker MQTT | ESP32 envia por HTTP: `POST /api/dispositivos/leituras` (header `X-Device-Token`) |
+
+### Passo a passo
+
+1. **Importar o projeto** em [vercel.com/new](https://vercel.com/new) a partir do GitHub. O `vercel.json` já define build,
+   saída (`frontend/dist`), a função Python e as rotas: não mude nada na tela de importação.
+2. **Criar o banco**: no projeto, *Storage* → *Create Database* → **Neon** (plano Free). A Vercel cria `DATABASE_URL`
+   sozinha. Use a URL *pooled* (com `-pooler` no host).
+3. **Variáveis de ambiente** (*Settings* → *Environment Variables*):
+
+   | Variável | Valor |
+   |---|---|
+   | `GEMINI_API_KEY` | sua chave do Gemini |
+   | `TELEGRAM_TOKEN` | token do @BotFather |
+   | `CRON_SECRET` | texto aleatório longo (protege `/api/tarefas/*`) |
+   | `TELEGRAM_WEBHOOK_SECRET` | outro texto aleatório (só letras, números, `_` e `-`) |
+   | `DEVICE_TOKEN` | opcional: token do ESP32 |
+   | `GEMINI_MODEL`, `GEMINI_THINKING_LEVEL` | opcionais (`gemini-3.8-flash`, `low`) |
+
+   **Não** defina `TELEGRAM_API_ID`/`TELEGRAM_API_HASH` na Vercel: lá o bot usa webhook.
+4. **Deploy** e, com a URL final em mãos (ex.: `https://radar-do-ar.vercel.app`), rode uma vez:
+
+   ```bash
+   URL=https://radar-do-ar.vercel.app; S=<CRON_SECRET>
+   curl -X POST -H "Authorization: Bearer $S" $URL/api/tarefas/instalar            # cria as tabelas
+   curl -X POST -H "Authorization: Bearer $S" $URL/api/tarefas/telegram/configurar # liga o webhook do bot
+   curl -X POST -H "Authorization: Bearer $S" $URL/api/tarefas/coletar             # primeira coleta
+   ```
+
+5. **Carga inicial de 92 dias** (opcional, para os gráficos já nascerem cheios): rode no seu computador, apontando para o
+   Neon (são ~550 mil linhas, grande demais para uma função):
+
+   ```bash
+   cd backend && DATABASE_URL="<URL do Neon>" RADAR_SERVERLESS=1 python -m ingestion.open_meteo --historico
+   ```
+
+6. **Coleta de hora em hora**: no GitHub, *Settings* → *Secrets and variables* → *Actions* → crie `RADAR_URL` (a URL da
+   Vercel, sem barra no final) e `CRON_SECRET`. O workflow [`coleta.yml`](.github/workflows/coleta.yml) passa a rodar
+   sozinho; para testar, *Actions* → *Coleta horária* → *Run workflow*.
+7. **Desligue o bot local** (se estiver rodando no seu PC): com o webhook ativo, o Telegram entrega as mensagens só para a
+   Vercel, e o bot local deixa de receber.
 
 ---
 
@@ -572,7 +622,8 @@ flowchart LR
 radar_do_ar_iot/
 ├── REGRAS_TOKENS.md          # regras de consumo mínimo de tokens
 ├── REGRAS_AGENTE.md          # autonomia do agente e bastidores invisíveis
-├── render.yaml               # Blueprint do Render
+├── vercel.json               # deploy na Vercel (site + função + cron)
+├── api/index.py              # entrada da função serverless (reexporta o backend)
 ├── docker-compose.yml        # ambiente local completo
 ├── device/                   # C++ · firmware ESP32, Wokwi e simulador C++17 com MQTT próprio (sim/)
 ├── backend/
@@ -591,7 +642,7 @@ radar_do_ar_iot/
 │   ├── alerts/                  # Telegram
 │   ├── db/                      # schema + modo Timescale/Postgres
 │   ├── scripts/seed_demo.py     # dados sintéticos para testar
-│   └── tests/                   # 64 testes
+│   └── tests/                   # 72 testes
 ├── frontend/                 # React + Vite + Tailwind + MapLibre + ECharts (responsivo)
 ├── docs/                     # capturas do app e relatório PDF de exemplo
 └── .github/workflows/ci.yml  # lint, testes, build e evals
@@ -657,7 +708,7 @@ Tudo isso é testável com um LLM falso, sem rede.
 <summary><b>Por que TimescaleDB, e por que funciona sem ele?</b></summary>
 
 Séries temporais com *hypertables* e *continuous aggregates* escalam bem para milhões de leituras. Como o Postgres
-gerenciado do Render não oferece a extensão, `db/init.py` detecta isso e cria *materialized views* com os mesmos nomes
+gerenciado da Vercel (Neon) não oferece os agregados contínuos, `db/init.py` detecta isso e cria *materialized views* com os mesmos nomes
 e colunas. O resto do código não sabe a diferença.
 </details>
 

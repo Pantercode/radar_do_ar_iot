@@ -1,0 +1,30 @@
+# Coleta de hora em hora para o deploy na Vercel (custo zero).
+#
+# A Vercel não tem processo permanente e o cron do plano Hobby roda só 1x por dia. Este
+# workflow chama o endpoint de coleta a cada hora. Segredos do repositório necessários
+# (Settings > Secrets and variables > Actions):
+#   RADAR_URL    ex.: https://radar-do-ar.vercel.app   (sem barra no final)
+#   CRON_SECRET  o mesmo valor configurado na Vercel
+name: Coleta horária
+
+on:
+  schedule:
+    - cron: "7 * * * *"        # minuto 7 de toda hora (UTC); fora do minuto 0, mais disputado
+  workflow_dispatch:            # botão "Run workflow" para rodar na hora
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Chamar /api/tarefas/coletar
+        env:
+          RADAR_URL: ${{ secrets.RADAR_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$RADAR_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Configure os segredos RADAR_URL e CRON_SECRET para ativar a coleta."; exit 0
+          fi
+          curl -fsS --max-time 120 -X POST \
+               -H "Authorization: Bearer $CRON_SECRET" \
+               "$RADAR_URL/api/tarefas/coletar" | head -c 2000

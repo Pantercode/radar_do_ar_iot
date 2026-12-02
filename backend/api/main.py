@@ -1,4 +1,14 @@
-"""API FastAPI do Radar do Ar.  Uso: uvicorn api.main:app --reload"""
+"""Aplicação FastAPI do Radar do Ar.
+
+Execução
+    - Local:   ``uvicorn api.main:app --reload`` (também serve o site buildado em :8000).
+    - Vercel:  importada por ``/api/index.py`` como função serverless Python.
+
+Rotas
+    Cada roteador é registrado duas vezes: na raiz (``/painel``) e sob ``/api`` (``/api/painel``).
+    O dashboard sempre chama ``/api/*``: localmente via proxy do Vite ou pela própria API em
+    :8000, e na Vercel pela mesma origem do site. A documentação (``/docs``) lista só a raiz.
+"""
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -9,7 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from api.routes import agente, analises, ao_vivo, dados, relatorios
+from api.routes import agente, analises, ao_vivo, dados, relatorios, tarefas
 from core.config import RAIZ, get_settings
 
 log = logging.getLogger("api")
@@ -17,19 +27,25 @@ log = logging.getLogger("api")
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    from db.init import init
+    """Aplica o schema ao subir, só em processo de longa duração.
 
-    try:
-        log.info("schema: modo %s", init())  # idempotente — no Render roda a cada deploy
-    except Exception:  # noqa: BLE001 — a API sobe mesmo sem banco (ex.: /saude, /docs)
-        log.exception("não consegui aplicar o schema")
+    No serverless cada *cold start* pagaria essa ida ao banco; lá o schema é aplicado uma
+    única vez por ``POST /api/tarefas/instalar``.
+    """
+    if not get_settings().serverless:
+        from db.init import init
+
+        try:
+            log.info("schema: modo %s", init())
+        except Exception:  # noqa: BLE001 — a API sobe mesmo sem banco (/saude, /docs)
+            log.exception("não consegui aplicar o schema")
     yield
 
 
 app = FastAPI(
     title="Radar do Ar",
-    version="0.1.0",
-    description="Qualidade do ar em tempo real + Analista de dados (Gemini com harness).",
+    version="0.2.0",
+    description="Qualidade do ar do estado de São Paulo + Analista de dados (Gemini com harness).",
     lifespan=lifespan,
 )
 app.add_middleware(
@@ -40,19 +56,21 @@ app.add_middleware(
 )
 
 ROTAS = [(dados, "dados"), (analises, "análises"), (agente, "agente"),
-         (relatorios, "relatórios"), (ao_vivo, "ao vivo")]
+         (relatorios, "relatórios"), (ao_vivo, "ao vivo"), (tarefas, "operação")]
 for modulo, tag in ROTAS:
     app.include_router(modulo.router, tags=[tag])
-    # mesmo conteúdo sob /api: o dashboard servido por esta API usa /api/* (igual ao proxy do Vite)
     app.include_router(modulo.router, prefix="/api", include_in_schema=False)
 
 
 @app.get("/saude")
+@app.get("/api/saude", include_in_schema=False)
 def saude() -> dict:
-    return {"ok": True}
+    """Verificação de vida (sem banco): usada pelo monitoramento e após o deploy."""
+    return {"ok": True, "serverless": get_settings().serverless}
 
 
-# Dashboard: se o build do frontend existir, a própria API serve o site (http://localhost:8000)
+# Dashboard: se o build do frontend existir, a própria API serve o site (só local, em :8000).
+# Na Vercel o site é servido como arquivos estáticos pela plataforma, fora desta função.
 _DIST = Path(os.getenv("FRONTEND_DIST", RAIZ / "frontend" / "dist"))
 if (_DIST / "index.html").exists():
     app.mount("/assets", StaticFiles(directory=_DIST / "assets"), name="assets")

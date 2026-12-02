@@ -8,7 +8,7 @@ Rotas de transporte (escolhidas automaticamente)
     - **MTProto** (``alerts.telegram_mtproto``, via Telethon): usada quando
       ``TELEGRAM_API_ID`` e ``TELEGRAM_API_HASH`` estão configurados. É a mesma rota do app
       oficial e passa em redes que bloqueiam ``api.telegram.org`` pelo nome (SNI).
-    - **Bot API HTTP** (``httpx``): padrão quando só existe ``TELEGRAM_TOKEN`` (ex.: Render).
+    - **Bot API HTTP** (``httpx``): padrão quando só existe ``TELEGRAM_TOKEN`` (ex.: Vercel, via webhook).
 
 Custo
     Alertas e respostas padronizadas (saudação, ar agora, assinar/parar, ajuda) são montados
@@ -75,7 +75,7 @@ def _api(metodo: str, **params) -> dict:
     except (httpx.ConnectError, httpx.ReadError, httpx.ConnectTimeout) as erro:
         # Erro de TLS/conexão quase sempre é bloqueio por nome de domínio na rede corporativa.
         _ultimo_erro = ("A rede bloqueou api.telegram.org (TLS recusado). Configure TELEGRAM_API_ID e "
-                        "TELEGRAM_API_HASH para usar a rota MTProto, ou use outra rede / o Render. "
+                        "TELEGRAM_API_HASH para usar a rota MTProto, ou use outra rede / a Vercel. "
                         f"Detalhe: {str(erro)[:120]}")
         raise RuntimeError(_ultimo_erro) from erro
     except Exception as erro:

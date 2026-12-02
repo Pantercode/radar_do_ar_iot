@@ -1,6 +1,6 @@
 """Worker de ingestão: agenda os coletores, consome o MQTT, pós-processa e roda o bot.
 
-É o processo de longa duração do backend (no Render, o *Background Worker*). Concentra tudo
+É o processo de longa duração do backend (ambiente local/Docker). Concentra tudo
 que é periódico para que a API fique só respondendo requisições.
 
 Agenda (UTC)
@@ -28,13 +28,12 @@ from datetime import datetime, timezone
 
 from apscheduler.schedulers.blocking import BlockingScheduler
 
-from alerts.telegram_bot import enviar_pendentes, iniciar_em_thread
+from alerts.telegram_bot import iniciar_em_thread
 from core.models import Leitura
-from db.init import init, tem_timescale
+from db.init import init
 from ingestion import inmet, mqtt_consumer, open_meteo, openaq, sensor_community
-from pipeline.aggregate import atualizar
-from pipeline.anomalies import detectar_e_gravar
 from pipeline.storage import gravar
+from pipeline.tarefas import pos_processar
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
 log = logging.getLogger("ingestao")
@@ -55,20 +54,6 @@ def _coletar_open_meteo() -> list[Leitura]:
     """Coleta horária do modelo; na primeira execução traz os 92 dias de histórico."""
     dias = open_meteo.MAX_DIAS_HISTORICO if open_meteo.precisa_historico() else 1
     return open_meteo.coletar(dias)
-
-
-def pos_processar() -> None:
-    """Agregados (só no Postgres puro) -> anomalias -> alertas, nesta ordem.
-
-    A ordem importa: a detecção de anomalias lê os agregados por hora, e os alertas leem as
-    anomalias recém-gravadas. No TimescaleDB os agregados se atualizam sozinhos (políticas).
-    """
-    try:
-        if not tem_timescale():
-            atualizar()
-        log.info("anomalias: %d, alertas: %d", detectar_e_gravar(), enviar_pendentes())
-    except Exception:  # noqa: BLE001
-        log.exception("pós-processamento falhou")
 
 
 def main() -> None:

@@ -64,6 +64,8 @@ export default function Mapa({ onTotal, onPronto, onMover, onClicarSensor }) {
       desenhar();
     }).catch(() => {});
     carregar();
+    // Na Vercel não há WebSocket: além do WS (local), recarrega os sensores a cada 60 s.
+    const intervalo = setInterval(carregar, 60000);
 
     m.on("load", () => {
       for (const l of m.getStyle().layers) {
@@ -120,7 +122,7 @@ export default function Mapa({ onTotal, onPronto, onMover, onClicarSensor }) {
       };
     } catch { /* sem WS: segue com a última carga */ }
 
-    return () => { cancelAnimationFrame(raf); ws?.close(); m.remove(); };
+    return () => { cancelAnimationFrame(raf); clearInterval(intervalo); ws?.close(); m.remove(); };
   }, []);
 
   // brilho/saturação extra: o dark-matter é muito escuro sob os painéis de vidro

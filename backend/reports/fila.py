@@ -1,6 +1,6 @@
-"""Fila simples de relatórios: grava o pedido e gera o PDF numa thread.
+"""Fila simples de relatórios: grava o pedido e gera o PDF (thread local; síncrono na Vercel).
 
-O PDF fica no próprio Postgres (BYTEA) porque o disco do Render é efêmero.
+O PDF fica no próprio Postgres (BYTEA) porque o disco da Vercel é efêmero.
 """
 import json
 import logging
@@ -17,12 +17,27 @@ SECOES_PADRAO = ["resumo", "comparacao", "previsao", "anomalias", "ranking"]
 
 
 def criar_relatorio(filtro: FiltroAnalise, secoes: list[str] | None = None) -> str:
+    """Registra o pedido e gera o PDF.
+
+    - Processo de longa duração (local): gera numa thread e responde na hora; o frontend
+      acompanha por ``GET /relatorios/{id}``.
+    - Serverless (Vercel): gera **dentro da requisição**. Uma thread morreria junto com a
+      função assim que a resposta saísse. Leva de 15 a 40 s (limite da função: 60 s).
+
+    Returns:
+        ID do relatório (UUID).
+    """
+    from core.config import get_settings
+
     rid = str(uuid.uuid4())
     with conexao() as conn:
         conn.execute(text("INSERT INTO relatorios (id, filtro) VALUES (:id, CAST(:f AS JSONB))"),
                      {"id": rid, "f": filtro.model_dump_json()})
-    threading.Thread(target=_processar, args=(rid, filtro, secoes or SECOES_PADRAO),
-                     daemon=True).start()
+    if get_settings().serverless:
+        _processar(rid, filtro, secoes or SECOES_PADRAO)
+    else:
+        threading.Thread(target=_processar, args=(rid, filtro, secoes or SECOES_PADRAO),
+                         daemon=True).start()
     return rid
 
 

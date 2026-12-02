@@ -22,7 +22,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 #: Fuso usado para a saudação. O público do Radar é de São Paulo, independente de onde o
-#: servidor roda (Render usa UTC).
+#: servidor roda (a Vercel usa UTC).
 FUSO = ZoneInfo("America/Sao_Paulo")
 
 # --------------------------------------------------------------------------- menu

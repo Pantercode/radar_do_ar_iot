@@ -14,6 +14,15 @@ PASTA = Path(__file__).parent
 
 @lru_cache
 def tem_timescale() -> bool:
+    """Se o banco oferece a extensão TimescaleDB *com* agregados contínuos.
+
+    No serverless (Neon) a resposta é sempre ``False``: o Neon lista ``timescaledb`` como
+    disponível, mas na edição Apache, sem continuous aggregates, o que quebraria o schema.
+    """
+    from core.config import get_settings
+
+    if get_settings().serverless:
+        return False
     with get_engine().connect() as conn:
         return bool(conn.execute(text(
             "SELECT 1 FROM pg_available_extensions WHERE name = 'timescaledb'")).scalar())

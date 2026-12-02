@@ -1,0 +1,15 @@
+# Só o necessário sobe para a Vercel: frontend (build estático), api/ e backend/ (função).
+.env
+.env.*
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+backend/var
+backend/tests
+backend/scripts
+frontend/dist
+device
+docs
+infra

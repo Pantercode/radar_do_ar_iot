@@ -100,8 +100,9 @@ _lock = threading.Lock()
 
 
 def ativo() -> bool:
+    """Rota MTProto só fora do serverless (precisa de processo permanente) e com api_id/hash."""
     s = get_settings()
-    return bool(s.telegram_token and s.telegram_api_id and s.telegram_api_hash)
+    return bool(not s.serverless and s.telegram_token and s.telegram_api_id and s.telegram_api_hash)
 
 
 def bot(ao_receber=None) -> BotMTProto:

@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 // Em dev, /api/* é repassado ao FastAPI (sem CORS, sem chave no navegador).
-// Em produção (Render), o build usa VITE_API_HOST e chama a API direto.
+// Em produção (Vercel), site e API ficam no mesmo domínio: /api/* vai para a função Python.
 const alvo = process.env.API_PROXY || "http://localhost:8000";
 
 export default defineConfig({

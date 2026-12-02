@@ -33,3 +33,7 @@ device/.pio/
 .DS_Store
 Thumbs.db
 .idea/
+
+.vercel
+.env*
+!.env.example

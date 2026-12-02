@@ -1,4 +1,4 @@
-"""Relatório PDF completo com ReportLab (Python puro: roda igual no Windows, Linux e Render).
+"""Relatório PDF completo com ReportLab (Python puro: roda igual no Windows, Linux e Vercel).
 
 Python calcula tudo e desenha os gráficos; os textos das seções são montados a partir dos
 números (reports/textos.py). O Gemini escreve só o "em uma frase" — 1 chamada por relatório.

@@ -57,7 +57,7 @@ def iniciar(bloquear: bool = True) -> mqtt.Client:
     client.on_message = _on_message
     if s.mqtt_user:
         client.username_pw_set(s.mqtt_user, s.mqtt_pass)
-    if s.mqtt_tls:  # HiveMQ Cloud / brokers gerenciados (Render não expõe TCP 1883)
+    if s.mqtt_tls:  # HiveMQ Cloud / brokers gerenciados (porta TCP 1883 aberta só no ambiente local)
         client.tls_set()
     client.reconnect_delay_set(min_delay=1, max_delay=60)
     client.connect(s.mqtt_host, s.mqtt_port, keepalive=60)

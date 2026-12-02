@@ -1,4 +1,4 @@
--- Radar do Ar — tabelas (Postgres puro; vale para TimescaleDB e para o Postgres do Render)
+-- Radar do Ar — tabelas (Postgres puro; vale para TimescaleDB e para o Postgres do Neon)
 -- As agregações ficam em agregados_timescale.sql OU agregados_postgres.sql (ver db/init.py).
 
 CREATE TABLE IF NOT EXISTS sensores (
@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS anomalias (
 );
 CREATE INDEX IF NOT EXISTS idx_anomalias_detectado ON anomalias (detectado_em DESC);
 
--- PDFs ficam no banco: o disco do Render é efêmero
+-- PDFs ficam no banco: o disco da Vercel é efêmero
 CREATE TABLE IF NOT EXISTS relatorios (
   id          UUID PRIMARY KEY,
   criado_em   TIMESTAMPTZ NOT NULL DEFAULT now(),

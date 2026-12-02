@@ -135,7 +135,7 @@
 <text x="148" y="432" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Broker MQTT</text>
 <rect x="589.9333333333333" y="416" width="45.400000000000006" height="20" rx="10" fill="#64748B" fill-opacity=".9"/>
 <text x="612.6333333333332" y="430" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Infra</text>
-<text x="148" y="452" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >Mosquitto (local) · HiveMQ Cloud TLS 8883 (Render)</text>
+<text x="148" y="452" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >Mosquitto (local) · na Vercel o ESP32 usa HTTP</text>
 <rect x="148" y="466" width="82.4" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
 <text x="189.2" y="481.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >MQTT 3.1.1</text>
 <rect x="236.4" y="466" width="121.04" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
@@ -215,7 +215,7 @@
 <text x="148" y="872" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >PostgreSQL 16 + TimescaleDB</text>
 <rect x="1672.36" y="856" width="33.64" height="20" rx="10" fill="#22C55E" fill-opacity=".9"/>
 <text x="1689.18" y="870" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >SQL</text>
-<text x="148" y="892" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >SQLAlchemy + psycopg · no Render: Postgres puro + materialized views (db/init.py escolhe sozinho)</text>
+<text x="148" y="892" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >SQLAlchemy + psycopg · na Vercel: Neon Postgres + materialized views, retenção de 150 dias</text>
 <rect x="148" y="906" width="153.24" height="22" rx="11" fill="#22C55E" fill-opacity=".14" stroke="#22C55E" stroke-opacity=".45"/>
 <text x="224.62" y="921.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >sensores (50 cidades)</text>
 <rect x="307.24" y="906" width="153.24" height="22" rx="11" fill="#22C55E" fill-opacity=".14" stroke="#22C55E" stroke-opacity=".45"/>
@@ -489,21 +489,21 @@
 <text x="148" y="1992" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Infraestrutura, qualidade e segurança</text>
 <rect x="1660.6" y="1976" width="45.400000000000006" height="20" rx="10" fill="#64748B" fill-opacity=".9"/>
 <text x="1683.3" y="1990" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Infra</text>
-<text x="148" y="2012" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >um docker compose up sobe tudo localmente · Blueprint para o Render · segredos só no .env</text>
+<text x="148" y="2012" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >docker compose up sobe tudo localmente · deploy gratuito na Vercel · segredos só no .env</text>
 <rect x="148" y="2026" width="108.16000000000001" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
 <text x="202.08" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Docker Compose</text>
-<rect x="262.16" y="2026" width="307.8" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
-<text x="416.06000000000006" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >GitHub Actions: ruff · pytest · build · evals</text>
-<rect x="575.96" y="2026" width="275.6" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
-<text x="713.76" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Render: web · worker · static · postgres</text>
-<rect x="857.5600000000001" y="2026" width="75.96000000000001" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
-<text x="895.5400000000001" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >64 testes</text>
-<rect x="939.5200000000001" y="2026" width="82.4" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
-<text x="980.7200000000001" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >evals 100%</text>
-<rect x="1027.92" y="2026" width="121.04" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
-<text x="1088.44" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >.env fora do Git</text>
-<rect x="1154.96" y="2026" width="50.2" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
-<text x="1180.06" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Wokwi</text>
-<rect x="1211.16" y="2026" width="82.4" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
-<text x="1252.3600000000001" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >PlatformIO</text>
+<rect x="262.16" y="2026" width="243.40000000000003" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="383.86" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >GitHub Actions: CI + coleta horária</text>
+<rect x="511.56000000000006" y="2026" width="243.40000000000003" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="633.2600000000001" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Vercel: site + função Python + cron</text>
+<rect x="760.96" y="2026" width="75.96000000000001" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="798.94" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >72 testes</text>
+<rect x="842.9200000000001" y="2026" width="82.4" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="884.1200000000001" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >evals 100%</text>
+<rect x="931.32" y="2026" width="121.04" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="991.84" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >.env fora do Git</text>
+<rect x="1058.3600000000001" y="2026" width="50.2" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="1083.46" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Wokwi</text>
+<rect x="1114.5600000000002" y="2026" width="82.4" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="1155.7600000000002" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >PlatformIO</text>
 </svg>

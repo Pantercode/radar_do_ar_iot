@@ -140,7 +140,7 @@ caixa(fx[5], Y1, bw, H1, "Open-Meteo (CAMS)", "Modelo regional · 50 cidades · 
 Y2, H2 = 400, 150
 faixa(Y2, H2, "02", "INGESTÃO", COR["py"])
 bx, bw2 = X0, bw * 2 + g
-caixa(bx, Y2, bw2, H2, "Broker MQTT", "Mosquitto (local) · HiveMQ Cloud TLS 8883 (Render)", "infra",
+caixa(bx, Y2, bw2, H2, "Broker MQTT", "Mosquitto (local) · na Vercel o ESP32 usa HTTP", "infra",
       ["MQTT 3.1.1", "radar/+/leituras", "QoS 0", "TLS", "Docker"])
 wx, ww = fx[2], X0 + CW - fx[2]
 caixa(wx, Y2, ww, H2, "Worker de ingestão", "ingestion/ · um coletor por fonte + consumidor MQTT", "py",
@@ -172,7 +172,7 @@ seta(wx + ww / 2, Y2 + H2, wx + ww / 2, Y3, "Leitura (Pydantic)")
 Y4, H4 = 840, 150
 faixa(Y4, H4, "04", "DADOS", COR["sql"])
 caixa(X0, Y4, CW, H4, "PostgreSQL 16 + TimescaleDB",
-      "SQLAlchemy + psycopg · no Render: Postgres puro + materialized views (db/init.py escolhe sozinho)", "sql",
+      "SQLAlchemy + psycopg · na Vercel: Neon Postgres + materialized views, retenção de 150 dias", "sql",
       ["sensores (50 cidades)", "leituras (hypertable)", "leituras_hora", "leituras_dia (continuous aggregates)",
        "anomalias", "relatorios (PDF em BYTEA)", "assinantes (Telegram)"])
 seta(X0 + CW / 2, Y3 + H3, X0 + CW / 2, Y4, "INSERT · SQL")
@@ -240,9 +240,9 @@ seta(sx1 + sw1 * .85, Y6 + H6, sx3 + sw3 / 2, Y7, "GET /relatorios/{id}/pdf", me
 Y8, H8 = 1960, 120
 faixa(Y8, H8, "08", "INFRA", COR["infra"])
 caixa(X0, Y8, CW, H8, "Infraestrutura, qualidade e segurança",
-      "um docker compose up sobe tudo localmente · Blueprint para o Render · segredos só no .env", "infra",
-      ["Docker Compose", "GitHub Actions: ruff · pytest · build · evals", "Render: web · worker · static · postgres",
-       "64 testes", "evals 100%", ".env fora do Git", "Wokwi", "PlatformIO"])
+      "docker compose up sobe tudo localmente · deploy gratuito na Vercel · segredos só no .env", "infra",
+      ["Docker Compose", "GitHub Actions: CI + coleta horária", "Vercel: site + função Python + cron",
+       "72 testes", "evals 100%", ".env fora do Git", "Wokwi", "PlatformIO"])
 
 svg.append("</svg>")
 destino = Path(__file__).parent / "img" / "arquitetura.svg"
