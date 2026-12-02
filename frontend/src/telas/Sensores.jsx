@@ -60,7 +60,7 @@ export default function Sensores({ filtro, voarPara, sensorSelecionado, setSenso
       {sel && (
         <Cartao titulo={sel.bairro || sel.nome || sel.sensor_id} subtitulo={`${sel.sensor_id} · ${FONTES[sel.fonte] ?? sel.fonte} · últimos 7 dias, média por hora`}
                 icone={<Icone d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" />}
-                acoes={<button onClick={() => setSensorSelecionado(null)} className="text-suave hover:text-white text-sm">✕</button>}>
+                acoes={<button onClick={() => setSensorSelecionado(null)} className="text-suave hover:text-white text-sm"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>}>
           {serie.dados?.length ? <Grafico opcao={opcaoSerie} altura="h-44" carregando={serie.carregando} />
                                : <Vazio>{serie.carregando ? "Carregando…" : "Sem leituras agregadas neste período."}</Vazio>}
         </Cartao>

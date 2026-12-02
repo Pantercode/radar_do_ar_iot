@@ -16,16 +16,12 @@ dependencies = [
   "google-genai>=1.0",
   "numpy>=1.26",
   "pandas>=2.2",
-  "scikit-learn>=1.5",
-  "python-dotenv>=1.0",
 ]
 
 [project.optional-dependencies]
 analise = [
   "statsmodels>=0.14",
   "statsforecast>=1.7",
-  "lightgbm>=4.3",
-  "pymannkendall>=1.4",
 ]
 relatorio = [
   "reportlab>=4.2",
@@ -55,3 +51,6 @@ ignore = ["B008"]
 # layout de gráficos e PDF: linhas longas de configuração são mais legíveis inteiras
 "reports/*" = ["E501"]
 "tests/*" = ["E501"]
+# textos para pessoas (bot e prompts): frases inteiras são mais fáceis de revisar
+"alerts/*" = ["E501"]
+"agent/prompts.py" = ["E501"]

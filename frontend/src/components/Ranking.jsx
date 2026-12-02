@@ -1,7 +1,11 @@
 import { COR, COR_CLASSE, fmt, rotuloMetrica } from "../cores.js";
 
 // Ranking com barras de gradiente que "enchem" ao entrar.
-export default function Ranking({ ranking = [], dias, metrica, carregando }) {
+/**
+ * Ranking do pior para o melhor no período: cidades (estado inteiro) ou bairros (dentro de uma cidade).
+ * @param {{ranking?: object[], nivel?: "cidade"|"bairro", dias: number, metrica: string, carregando?: boolean}} props
+ */
+export default function Ranking({ ranking = [], nivel = "bairro", dias, metrica, carregando }) {
   const max = Math.max(...ranking.map((r) => r.media), 1);
   return (
     <div className="vidro vidro-hover p-4 animate-entrar" style={{ animationDelay: ".15s" }}>
@@ -10,13 +14,13 @@ export default function Ranking({ ranking = [], dias, metrica, carregando }) {
           <span className="w-6 h-6 rounded-md grid place-items-center bg-moderado/15 text-moderado">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
           </span>
-          Ranking de bairros
+          {nivel === "cidade" ? "Ranking de cidades" : "Ranking de bairros"}
         </p>
         <span className="text-[11px] text-suave">{rotuloMetrica(metrica)} · {dias} dias</span>
       </div>
       <ul className="mt-3 space-y-2.5">
         {carregando && !ranking.length && [0, 1, 2, 3].map((i) => <li key={i} className="esqueleto h-7" />)}
-        {ranking.slice(0, 5).map((r, i) => {
+        {ranking.slice(0, nivel === "cidade" ? 8 : 6).map((r, i) => {
           const cor = COR_CLASSE[r.classe] ?? COR.ciano;
           return (
             <li key={r.bairro} className="group animate-entrar" style={{ animationDelay: `${0.2 + i * 0.07}s` }}>

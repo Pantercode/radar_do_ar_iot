@@ -66,7 +66,7 @@ class BotMTProto:
                     resposta = await self._loop.run_in_executor(
                         None, ao_receber, ev.chat_id, ev.raw_text, nome)
                     if resposta:
-                        await ev.respond(resposta[:3500])
+                        await ev.respond(_md(resposta[:3500]), buttons=_menu(), parse_mode="md")
             self._pronto.set()
             await self._cliente.run_until_disconnected()
 
@@ -76,9 +76,23 @@ class BotMTProto:
     def enviar(self, chat_id: int, texto: str) -> None:
         if not self._loop or not self._cliente:
             raise RuntimeError("MTProto não iniciado")
-        envio = self._cliente.send_message(chat_id, texto[:3500])
+        envio = self._cliente.send_message(chat_id, _md(texto[:3500]), buttons=_menu(), parse_mode="md")
         futuro = asyncio.run_coroutine_threadsafe(envio, self._loop)
         futuro.result(timeout=30)
+
+
+def _md(texto: str) -> str:
+    """O texto usa *negrito* (estilo Bot API); o Telethon usa **negrito**."""
+    return texto.replace("*", "**")
+
+
+def _menu():
+    """Botões fixos embaixo da caixa de texto (alerts/conversa.py)."""
+    from telethon import Button
+
+    from alerts.conversa import MENU
+
+    return [[Button.text(rotulo, resize=True) for rotulo in linha] for linha in MENU]
 
 
 _bot: BotMTProto | None = None

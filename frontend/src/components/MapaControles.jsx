@@ -1,4 +1,4 @@
-import { VISTA_INICIAL, limitesDe } from "./Mapa.jsx";
+import { VISTA_INICIAL, deslocamento, limitesDe } from "./Mapa.jsx";
 
 // Controles flutuantes do mapa: zoom, voltar à vista inicial e "filtrar por esta área".
 const Botao = ({ onClick, titulo, children, ativo }) => (
@@ -28,7 +28,7 @@ export default function MapaControles({ mapa, area, onArea, className = "" }) {
         <Botao titulo="Afastar" onClick={() => mapa?.zoomOut()}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M5 12h14" /></svg>
         </Botao>
-        <Botao titulo="Voltar para São Paulo" onClick={() => mapa?.flyTo({ ...VISTA_INICIAL, duration: 1500 })}>
+        <Botao titulo="Voltar para São Paulo" onClick={() => mapa?.flyTo({ ...VISTA_INICIAL, offset: deslocamento(), duration: 1500 })}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
         </Botao>
         <span className="w-px h-6 bg-borda mx-0.5" />

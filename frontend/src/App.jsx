@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import Sidebar from "./components/Sidebar.jsx";
 import NavInferior from "./components/NavInferior.jsx";
 import TopBar from "./components/TopBar.jsx";
-import Mapa from "./components/Mapa.jsx";
+import Mapa, { deslocamento } from "./components/Mapa.jsx";
 import MapaControles from "./components/MapaControles.jsx";
 import Alertas from "./components/Alertas.jsx";
 import Painel from "./telas/Painel.jsx";
@@ -24,7 +24,7 @@ export default function App() {
   const [mapa, setMapa] = useState(null);
   const [totalSensores, setTotalSensores] = useState(0);
   const [sensorSelecionado, setSensorSelecionado] = useState(null);
-  const [filtro, setFiltro] = useState({ metrica: "pm25", dias: 30, bairro: "", horizonte: 7, area: null });
+  const [filtro, setFiltro] = useState({ metrica: "pm25", dias: 30, cidade: "", bairro: "", horizonte: 7, area: null });
 
   useEffect(() => {
     const onHash = () => setTela(telaDoHash());
@@ -38,7 +38,7 @@ export default function App() {
     setFiltro((f) => (f.area ? { ...f, area: limites } : f));
   }, []);
   const voarPara = useCallback((lon, lat, zoom = 14) => {
-    mapa?.flyTo({ center: [lon, lat], zoom, pitch: 45, duration: 1600 });
+    mapa?.flyTo({ center: [lon, lat], zoom, pitch: 45, offset: deslocamento(), duration: 1600 });
   }, [mapa]);
 
   const Tela = TELAS[tela];
@@ -67,11 +67,11 @@ export default function App() {
                   sensorSelecionado={sensorSelecionado} setSensorSelecionado={setSensorSelecionado}
                   irPara={irPara} />
 
-            {/* Controles do mapa: no centro no Painel, à direita nas outras telas */}
+            {/* Controles do mapa: sempre no canto inferior direito, sobre a área livre do mapa */}
             <MapaControles mapa={mapa} area={filtro.area}
                            onArea={(area) => setFiltro((f) => ({ ...f, area }))}
                            className={telaCheia
-                             ? "absolute bottom-2 left-[54.2%] -translate-x-1/2 hidden xl:flex"
+                             ? "absolute bottom-2 right-2 hidden xl:flex"
                              : "absolute bottom-2 right-2 hidden lg:flex"} />
           </div>
         </div>

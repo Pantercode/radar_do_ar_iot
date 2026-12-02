@@ -24,9 +24,8 @@ export default function Alertas({ onVer, tela = "painel" }) {
   const fechar = (id) => setFila((f) => f.filter((a) => a.id !== id));
 
   return (
-    // no Painel o vão do mapa fica no centro; nas outras telas, à direita
-    <div className={`fixed top-[72px] left-3 right-3 sm:left-auto sm:right-4 lg:absolute lg:top-24 z-30 flex flex-col gap-2.5 sm:w-72 ${tela === "painel"
-      ? "xl:right-auto xl:left-[60.3%] xl:-translate-x-1/2" : ""}`}>
+    // sempre à direita: em todas as telas é a área livre do mapa
+    <div className="fixed top-[72px] left-3 right-3 sm:left-auto sm:right-4 lg:absolute lg:top-24 z-30 flex flex-col gap-2.5 sm:w-72">
       {fila.map((a, i) => (
         <div key={a.id} onClick={onVer} role="button"
              className="relative cursor-pointer overflow-hidden rounded-2xl p-4 pr-9 text-white animate-deslizar shadow-vidro hover:brightness-110 transition"
@@ -36,7 +35,7 @@ export default function Alertas({ onVer, tela = "painel" }) {
                         : "linear-gradient(135deg, #2F7BF6 0%, #1e3a8a 100%)" }}>
           <span className="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10 blur-xl" />
           <button onClick={(e) => { e.stopPropagation(); fechar(a.id); }}
-                  className="absolute top-2.5 right-2.5 w-5 h-5 grid place-items-center rounded-full bg-black/30 text-xs hover:bg-black/50">✕</button>
+                  className="absolute top-2.5 right-2.5 w-5 h-5 grid place-items-center rounded-full bg-black/30 text-xs hover:bg-black/50"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
           <p className="font-semibold text-sm">{a.metodo === "limite_oms" ? "Acima do limite da OMS" : "Pico incomum detectado"}</p>
           <p className="text-xs text-white/85 mt-1">
             {a.bairro || a.sensor_id}: {rotuloMetrica(a.metrica)} em <b className="font-mono">{fmt(a.valor)}</b> µg/m³.

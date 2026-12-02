@@ -1,0 +1,493 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="2140" viewBox="0 0 1760 2140">
+<defs>
+  <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0E14"/><stop offset="1" stop-color="#07090D"/></linearGradient>
+  <linearGradient id="vidro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1F29"/><stop offset="1" stop-color="#11151C"/></linearGradient>
+  <radialGradient id="brilho" cx=".5" cy="0" r=".8"><stop offset="0" stop-color="#22B8D9" stop-opacity=".16"/><stop offset="1" stop-color="#22B8D9" stop-opacity="0"/></radialGradient>
+  <marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7A8596"/></marker>
+  <marker id="ponta-ini" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" fill="#7A8596"/></marker>
+  <pattern id="grade" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 L0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity=".025"/></pattern>
+</defs>
+<rect width="1760" height="2140" fill="url(#fundo)"/><rect width="1760" height="2140" fill="url(#grade)"/>
+<rect width="1760" height="420" fill="url(#brilho)"/>
+<text x="130" y="62" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="34" fill="#FFFFFF" font-weight="800" text-anchor="start" >Radar do Ar · Arquitetura completa</text>
+<text x="130" y="92" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#9AA3B2" font-weight="400" text-anchor="start" >Do sensor ao Telegram: fontes, ingestão, pipeline, banco, inteligência, serviços, canais e infraestrutura</text>
+<rect x="130" y="114" width="14" height="14" rx="4" fill="#F97316"/>
+<text x="150" y="126" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#C9D1DB" font-weight="600" text-anchor="start" >C++</text>
+<rect x="195.0" y="114" width="14" height="14" rx="4" fill="#2F7BF6"/>
+<text x="215.0" y="126" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#C9D1DB" font-weight="600" text-anchor="start" >Python</text>
+<rect x="281.0" y="114" width="14" height="14" rx="4" fill="#22C55E"/>
+<text x="301.0" y="126" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#C9D1DB" font-weight="600" text-anchor="start" >SQL</text>
+<rect x="346.0" y="114" width="14" height="14" rx="4" fill="#22B8D9"/>
+<text x="366.0" y="126" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#C9D1DB" font-weight="600" text-anchor="start" >JavaScript</text>
+<rect x="460.0" y="114" width="14" height="14" rx="4" fill="#8B5CF6"/>
+<text x="480.0" y="126" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#C9D1DB" font-weight="600" text-anchor="start" >IA</text>
+<rect x="518.0" y="114" width="14" height="14" rx="4" fill="#2AABEE"/>
+<text x="538.0" y="126" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#C9D1DB" font-weight="600" text-anchor="start" >Telegram</text>
+<rect x="618.0" y="114" width="14" height="14" rx="4" fill="#8A93A3"/>
+<text x="638.0" y="126" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#C9D1DB" font-weight="600" text-anchor="start" >Serviço externo</text>
+<rect x="767.0" y="114" width="14" height="14" rx="4" fill="#64748B"/>
+<text x="787.0" y="126" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#C9D1DB" font-weight="600" text-anchor="start" >Infra</text>
+<rect x="34" y="170" width="72" height="150" rx="14" fill="#F97316" fill-opacity=".10" stroke="#F97316" stroke-opacity=".35"/>
+<text x="70" y="200" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#F97316" font-weight="800" text-anchor="middle" >01</text>
+<text x="70" y="263.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#C9D1DB" font-weight="700" text-anchor="middle" transform="rotate(-90 70 263.0)" letter-spacing="1.2">FONTES</text>
+<rect x="134.0" y="176" width="303.6" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="130.0" y="170" width="303.6" height="150" rx="16" fill="url(#vidro)" stroke="#F97316" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="130.0" y="170" width="303.6" height="5" rx="2.5" fill="#F97316"/>
+<text x="148.0" y="202" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >ESP32 físico</text>
+<rect x="385.96000000000004" y="186" width="33.64" height="20" rx="10" fill="#F97316" fill-opacity=".9"/>
+<text x="402.78000000000003" y="200" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >C++</text>
+<text x="148.0" y="222" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >Firmware · PlatformIO / Wokwi</text>
+<rect x="148.0" y="236" width="37.32" height="22" rx="11" fill="#F97316" fill-opacity=".14" stroke="#F97316" stroke-opacity=".45"/>
+<text x="166.66" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >C++</text>
+<rect x="191.32" y="236" width="63.080000000000005" height="22" rx="11" fill="#F97316" fill-opacity=".14" stroke="#F97316" stroke-opacity=".45"/>
+<text x="222.85999999999999" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Arduino</text>
+<rect x="260.4" y="236" width="95.28" height="22" rx="11" fill="#F97316" fill-opacity=".14" stroke="#F97316" stroke-opacity=".45"/>
+<text x="308.03999999999996" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >PubSubClient</text>
+<rect x="148.0" y="264" width="88.84" height="22" rx="11" fill="#F97316" fill-opacity=".14" stroke="#F97316" stroke-opacity=".45"/>
+<text x="192.42000000000002" y="279.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >ArduinoJson</text>
+<rect x="242.84" y="264" width="50.2" height="22" rx="11" fill="#F97316" fill-opacity=".14" stroke="#F97316" stroke-opacity=".45"/>
+<text x="267.94" y="279.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >DHT22</text>
+<rect x="299.04" y="264" width="63.080000000000005" height="22" rx="11" fill="#F97316" fill-opacity=".14" stroke="#F97316" stroke-opacity=".45"/>
+<text x="330.58000000000004" y="279.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >PMS5003</text>
+<rect x="455.6" y="176" width="303.6" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="451.6" y="170" width="303.6" height="150" rx="16" fill="url(#vidro)" stroke="#F97316" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="451.6" y="170" width="303.6" height="5" rx="2.5" fill="#F97316"/>
+<text x="469.6" y="202" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Simulador ESP32</text>
+<rect x="707.5600000000001" y="186" width="33.64" height="20" rx="10" fill="#F97316" fill-opacity=".9"/>
+<text x="724.38" y="200" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >C++</text>
+<text x="469.6" y="222" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >C++17 · MQTT 3.1.1 escrito à mão</text>
+<rect x="469.6" y="236" width="50.2" height="22" rx="11" fill="#F97316" fill-opacity=".14" stroke="#F97316" stroke-opacity=".45"/>
+<text x="494.70000000000005" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >C++17</text>
+<rect x="525.8000000000001" y="236" width="82.4" height="22" rx="11" fill="#F97316" fill-opacity=".14" stroke="#F97316" stroke-opacity=".45"/>
+<text x="567.0000000000001" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >g++ Alpine</text>
+<rect x="614.2" y="236" width="56.64" height="22" rx="11" fill="#F97316" fill-opacity=".14" stroke="#F97316" stroke-opacity=".45"/>
+<text x="642.5200000000001" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Docker</text>
+<rect x="469.6" y="264" width="88.84" height="22" rx="11" fill="#F97316" fill-opacity=".14" stroke="#F97316" stroke-opacity=".45"/>
+<text x="514.02" y="279.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >sockets TCP</text>
+<rect x="564.44" y="264" width="108.16000000000001" height="22" rx="11" fill="#F97316" fill-opacity=".14" stroke="#F97316" stroke-opacity=".45"/>
+<text x="618.5200000000001" y="279.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >4 dispositivos</text>
+<rect x="777.2" y="176" width="303.6" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="773.2" y="170" width="303.6" height="150" rx="16" fill="url(#vidro)" stroke="#8A93A3" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="773.2" y="170" width="303.6" height="5" rx="2.5" fill="#8A93A3"/>
+<text x="791.2" y="202" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Sensor.Community</text>
+<rect x="958.6000000000001" y="186" width="104.2" height="20" rx="10" fill="#8A93A3" fill-opacity=".9"/>
+<text x="1010.7000000000003" y="200" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Serviço externo</text>
+<text x="791.2" y="222" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >Sensores comunitários · 5 min</text>
+<rect x="791.2" y="236" width="75.96000000000001" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="829.1800000000001" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >HTTP/JSON</text>
+<rect x="873.1600000000001" y="236" width="75.96000000000001" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="911.1400000000001" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >sem chave</text>
+<rect x="955.1200000000001" y="236" width="50.2" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="980.2200000000001" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >PM2.5</text>
+<rect x="1011.3200000000002" y="236" width="43.760000000000005" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1033.2000000000003" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >PM10</text>
+<rect x="1098.8000000000002" y="176" width="303.6" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="1094.8000000000002" y="170" width="303.6" height="150" rx="16" fill="url(#vidro)" stroke="#8A93A3" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="1094.8000000000002" y="170" width="303.6" height="5" rx="2.5" fill="#8A93A3"/>
+<text x="1112.8000000000002" y="202" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >OpenAQ v3</text>
+<rect x="1280.2" y="186" width="104.2" height="20" rx="10" fill="#8A93A3" fill-opacity=".9"/>
+<text x="1332.3000000000002" y="200" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Serviço externo</text>
+<text x="1112.8000000000002" y="222" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >Estações oficiais · 30 min</text>
+<rect x="1112.8000000000002" y="236" width="75.96000000000001" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1150.7800000000002" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >X-API-Key</text>
+<rect x="1194.7600000000002" y="236" width="43.760000000000005" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1216.6400000000003" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >bbox</text>
+<rect x="1244.5200000000002" y="236" width="82.4" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1285.7200000000003" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >60 req/min</text>
+<rect x="1332.9200000000003" y="236" width="37.32" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1351.5800000000004" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >429</text>
+<rect x="1420.4" y="176" width="303.6" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="1416.4" y="170" width="303.6" height="150" rx="16" fill="url(#vidro)" stroke="#8A93A3" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="1416.4" y="170" width="303.6" height="5" rx="2.5" fill="#8A93A3"/>
+<text x="1434.4" y="202" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >INMET</text>
+<rect x="1601.8" y="186" width="104.2" height="20" rx="10" fill="#8A93A3" fill-opacity=".9"/>
+<text x="1653.9" y="200" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Serviço externo</text>
+<text x="1434.4" y="222" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >Estações automáticas · 1 h</text>
+<rect x="1434.4" y="236" width="88.84" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1478.8200000000002" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >temperatura</text>
+<rect x="1529.24" y="236" width="63.080000000000005" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1560.78" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >umidade</text>
+<rect x="1598.32" y="236" width="50.2" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1623.4199999999998" y="251.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >chuva</text>
+<rect x="1434.4" y="264" width="50.2" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1459.5" y="279.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >vento</text>
+<rect x="34" y="400" width="72" height="150" rx="14" fill="#2F7BF6" fill-opacity=".10" stroke="#2F7BF6" stroke-opacity=".35"/>
+<text x="70" y="430" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#2F7BF6" font-weight="800" text-anchor="middle" >02</text>
+<text x="70" y="493.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#C9D1DB" font-weight="700" text-anchor="middle" transform="rotate(-90 70 493.0)" letter-spacing="1.2">INGESTÃO</text>
+<rect x="134" y="406" width="625.2" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="130" y="400" width="625.2" height="150" rx="16" fill="url(#vidro)" stroke="#64748B" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="130" y="400" width="625.2" height="5" rx="2.5" fill="#64748B"/>
+<text x="148" y="432" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Broker MQTT</text>
+<rect x="695.8000000000001" y="416" width="45.400000000000006" height="20" rx="10" fill="#64748B" fill-opacity=".9"/>
+<text x="718.5" y="430" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Infra</text>
+<text x="148" y="452" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >Mosquitto (local) · HiveMQ Cloud TLS 8883 (Render)</text>
+<rect x="148" y="466" width="82.4" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="189.2" y="481.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >MQTT 3.1.1</text>
+<rect x="236.4" y="466" width="121.04" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="296.92" y="481.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >radar/+/leituras</text>
+<rect x="363.44" y="466" width="50.2" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="388.54" y="481.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >QoS 0</text>
+<rect x="419.64" y="466" width="37.32" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="438.3" y="481.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >TLS</text>
+<rect x="462.96" y="466" width="56.64" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="491.28" y="481.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Docker</text>
+<rect x="777.2" y="406" width="946.8" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="773.2" y="400" width="946.8" height="150" rx="16" fill="url(#vidro)" stroke="#2F7BF6" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="773.2" y="400" width="946.8" height="5" rx="2.5" fill="#2F7BF6"/>
+<text x="791.2" y="432" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Worker de ingestão</text>
+<rect x="1654.72" y="416" width="51.28" height="20" rx="10" fill="#2F7BF6" fill-opacity=".9"/>
+<text x="1680.36" y="430" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Python</text>
+<text x="791.2" y="452" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >ingestion/ · um coletor por fonte + consumidor MQTT</text>
+<rect x="791.2" y="466" width="50.2" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="816.3000000000001" y="481.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >httpx</text>
+<rect x="847.4000000000001" y="466" width="75.96000000000001" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="885.3800000000001" y="481.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >paho-mqtt</text>
+<rect x="929.3600000000001" y="466" width="88.84" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="973.7800000000001" y="481.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >APScheduler</text>
+<rect x="1024.2" y="466" width="121.04" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="1084.72" y="481.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Pydantic Leitura</text>
+<rect x="1151.24" y="466" width="82.4" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="1192.44" y="481.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >rate limit</text>
+<rect x="1239.64" y="466" width="101.72000000000001" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="1290.5" y="481.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >retry 429/5xx</text>
+<path d="M281.8,320 V400" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="241.46" y="349.0" width="80.68" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="281.8" y="364.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >MQTT · JSON</text>
+<path d="M603.4000000000001,320 V360.0 H598.9000000000001 V400" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<path d="M925.0,320 V400" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<path d="M1246.6000000000001,320 V400" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="1203.3200000000002" y="349.0" width="86.56" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="1246.6000000000001" y="364.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >HTTPS · JSON</text>
+<path d="M1568.2,320 V400" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<path d="M755.2,475 H773.2" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="738.5600000000001" y="464" width="51.28" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="764.2" y="479" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >assina</text>
+<rect x="34" y="620" width="72" height="150" rx="14" fill="#2F7BF6" fill-opacity=".10" stroke="#2F7BF6" stroke-opacity=".35"/>
+<text x="70" y="650" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#2F7BF6" font-weight="800" text-anchor="middle" >03</text>
+<text x="70" y="713.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#C9D1DB" font-weight="700" text-anchor="middle" transform="rotate(-90 70 713.0)" letter-spacing="1.2">PIPELINE</text>
+<rect x="134" y="626" width="1590" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="130" y="620" width="1590" height="150" rx="16" fill="url(#vidro)" stroke="#2F7BF6" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="130" y="620" width="1590" height="5" rx="2.5" fill="#2F7BF6"/>
+<text x="148" y="652" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Pipeline de dados</text>
+<rect x="1654.72" y="636" width="51.28" height="20" rx="10" fill="#2F7BF6" fill-opacity=".9"/>
+<text x="1680.36" y="650" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Python</text>
+<text x="148" y="672" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >pipeline/ · cada leitura passa pelas 4 etapas</text>
+<rect x="148.0" y="688" width="355.5" height="62" rx="12" fill="#2F7BF6" fill-opacity=".12" stroke="#2F7BF6" stroke-opacity=".5"/>
+<text x="162.0" y="712" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start" >normalize.py</text>
+<text x="162.0" y="734" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >UTC · faixas físicas · dedupe</text>
+<path d="M507.5,719 H543.5" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="547.5" y="688" width="355.5" height="62" rx="12" fill="#2F7BF6" fill-opacity=".12" stroke="#2F7BF6" stroke-opacity=".5"/>
+<text x="561.5" y="712" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start" >storage.py</text>
+<text x="561.5" y="734" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >upsert idempotente</text>
+<path d="M907.0,719 H943.0" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="947.0" y="688" width="355.5" height="62" rx="12" fill="#2F7BF6" fill-opacity=".12" stroke="#2F7BF6" stroke-opacity=".5"/>
+<text x="961.0" y="712" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start" >aggregate.py</text>
+<text x="961.0" y="734" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >médias por hora e dia</text>
+<path d="M1306.5,719 H1342.5" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="1346.5" y="688" width="355.5" height="62" rx="12" fill="#2F7BF6" fill-opacity=".12" stroke="#2F7BF6" stroke-opacity=".5"/>
+<text x="1360.5" y="712" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="start" >anomalies.py</text>
+<text x="1360.5" y="734" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >z-score robusto + limite OMS</text>
+<path d="M1246.6,550 V620" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="1185.6799999999998" y="574.0" width="121.84" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="1246.6" y="589.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >Leitura (Pydantic)</text>
+<rect x="34" y="840" width="72" height="150" rx="14" fill="#22C55E" fill-opacity=".10" stroke="#22C55E" stroke-opacity=".35"/>
+<text x="70" y="870" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#22C55E" font-weight="800" text-anchor="middle" >04</text>
+<text x="70" y="933.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#C9D1DB" font-weight="700" text-anchor="middle" transform="rotate(-90 70 933.0)" letter-spacing="1.2">DADOS</text>
+<rect x="134" y="846" width="1590" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="130" y="840" width="1590" height="150" rx="16" fill="url(#vidro)" stroke="#22C55E" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="130" y="840" width="1590" height="5" rx="2.5" fill="#22C55E"/>
+<text x="148" y="872" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >PostgreSQL 16 + TimescaleDB</text>
+<rect x="1672.36" y="856" width="33.64" height="20" rx="10" fill="#22C55E" fill-opacity=".9"/>
+<text x="1689.18" y="870" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >SQL</text>
+<text x="148" y="892" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >SQLAlchemy + psycopg · no Render: Postgres puro + materialized views (db/init.py escolhe sozinho)</text>
+<rect x="148" y="906" width="69.52000000000001" height="22" rx="11" fill="#22C55E" fill-opacity=".14" stroke="#22C55E" stroke-opacity=".45"/>
+<text x="182.76" y="921.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >sensores</text>
+<rect x="223.52" y="906" width="153.24" height="22" rx="11" fill="#22C55E" fill-opacity=".14" stroke="#22C55E" stroke-opacity=".45"/>
+<text x="300.14" y="921.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >leituras (hypertable)</text>
+<rect x="382.76" y="906" width="101.72000000000001" height="22" rx="11" fill="#22C55E" fill-opacity=".14" stroke="#22C55E" stroke-opacity=".45"/>
+<text x="433.62" y="921.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >leituras_hora</text>
+<rect x="490.48" y="906" width="249.84000000000003" height="22" rx="11" fill="#22C55E" fill-opacity=".14" stroke="#22C55E" stroke-opacity=".45"/>
+<text x="615.4000000000001" y="921.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >leituras_dia (continuous aggregates)</text>
+<rect x="746.32" y="906" width="75.96000000000001" height="22" rx="11" fill="#22C55E" fill-opacity=".14" stroke="#22C55E" stroke-opacity=".45"/>
+<text x="784.3000000000001" y="921.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >anomalias</text>
+<rect x="828.2800000000001" y="906" width="179.00000000000003" height="22" rx="11" fill="#22C55E" fill-opacity=".14" stroke="#22C55E" stroke-opacity=".45"/>
+<text x="917.7800000000001" y="921.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >relatorios (PDF em BYTEA)</text>
+<rect x="1013.2800000000001" y="906" width="153.24" height="22" rx="11" fill="#22C55E" fill-opacity=".14" stroke="#22C55E" stroke-opacity=".45"/>
+<text x="1089.9" y="921.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >assinantes (Telegram)</text>
+<path d="M925.0,770 V840" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="881.72" y="794.0" width="86.56" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="925.0" y="809.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >INSERT · SQL</text>
+<rect x="34" y="1060" width="72" height="330" rx="14" fill="#8B5CF6" fill-opacity=".10" stroke="#8B5CF6" stroke-opacity=".35"/>
+<text x="70" y="1090" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#8B5CF6" font-weight="800" text-anchor="middle" >05</text>
+<text x="70" y="1243.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#C9D1DB" font-weight="700" text-anchor="middle" transform="rotate(-90 70 1243.0)" letter-spacing="1.2">INTELIGÊNCIA</text>
+<rect x="134" y="1066" width="397.5" height="330" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="130" y="1060" width="397.5" height="330" rx="16" fill="url(#vidro)" stroke="#2F7BF6" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="130" y="1060" width="397.5" height="5" rx="2.5" fill="#2F7BF6"/>
+<text x="148" y="1092" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Análises estatísticas</text>
+<rect x="462.22" y="1076" width="51.28" height="20" rx="10" fill="#2F7BF6" fill-opacity=".9"/>
+<text x="487.86" y="1090" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Python</text>
+<text x="148" y="1112" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >analytics/ · Python calcula, a IA não</text>
+<rect x="148" y="1126" width="56.64" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="176.32" y="1141.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >pandas</text>
+<rect x="210.64" y="1126" width="50.2" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="235.73999999999998" y="1141.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >numpy</text>
+<rect x="266.84" y="1126" width="114.60000000000001" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="324.14" y="1141.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >statsmodels STL</text>
+<rect x="148" y="1154" width="153.24" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="224.62" y="1169.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >statsforecast AutoETS</text>
+<rect x="307.24" y="1154" width="133.92000000000002" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="374.20000000000005" y="1169.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Mann-Kendall + Sen</text>
+<rect x="148" y="1182" width="114.60000000000001" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="205.3" y="1197.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >block bootstrap</text>
+<rect x="268.6" y="1182" width="101.72000000000001" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="319.46000000000004" y="1197.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >conformal 90%</text>
+<rect x="376.32000000000005" y="1182" width="127.48" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="440.06000000000006" y="1197.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >backtest MAE/MAPE</text>
+<rect x="148" y="1210" width="101.72000000000001" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="198.86" y="1225.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >FiltroAnalise</text>
+<rect x="555.35" y="1066" width="747.3" height="330" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="551.35" y="1060" width="747.3" height="330" rx="16" fill="url(#vidro)" stroke="#8B5CF6" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="551.35" y="1060" width="747.3" height="5" rx="2.5" fill="#8B5CF6"/>
+<text x="569.35" y="1092" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Analista de dados · Agente com Harness</text>
+<rect x="1256.89" y="1076" width="27.76" height="20" rx="10" fill="#8B5CF6" fill-opacity=".9"/>
+<text x="1270.77" y="1090" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >IA</text>
+<text x="569.35" y="1112" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >agent/ · google-genai · function calling manual · REGRAS_TOKENS.md + REGRAS_AGENTE.md</text>
+<text x="569.35" y="1142" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#B9A4FF" font-weight="800" text-anchor="start" letter-spacing="1.5">HARNESS</text>
+<rect x="569.35" y="1152" width="82.4" height="22" rx="11" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".45"/>
+<text x="610.5500000000001" y="1167.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >guardrails</text>
+<rect x="657.75" y="1152" width="50.2" height="22" rx="11" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".45"/>
+<text x="682.85" y="1167.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >cache</text>
+<rect x="713.95" y="1152" width="75.96000000000001" height="22" rx="11" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".45"/>
+<text x="751.9300000000001" y="1167.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >orçamento</text>
+<rect x="795.9100000000001" y="1152" width="69.52000000000001" height="22" rx="11" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".45"/>
+<text x="830.6700000000001" y="1167.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >roteador</text>
+<rect x="871.4300000000001" y="1152" width="63.080000000000005" height="22" rx="11" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".45"/>
+<text x="902.97" y="1167.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >memória</text>
+<rect x="940.5100000000001" y="1152" width="204.76000000000002" height="22" rx="11" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".45"/>
+<text x="1042.89" y="1167.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >cadeia de modelos + disjuntor</text>
+<rect x="1151.2700000000002" y="1152" width="88.84" height="22" rx="11" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".45"/>
+<text x="1195.6900000000003" y="1167.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >compactador</text>
+<rect x="569.35" y="1180" width="159.68" height="22" rx="11" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".45"/>
+<text x="649.19" y="1195.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >verificador de números</text>
+<rect x="735.03" y="1180" width="50.2" height="22" rx="11" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".45"/>
+<text x="760.13" y="1195.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >retry</text>
+<rect x="791.23" y="1180" width="56.64" height="22" rx="11" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".45"/>
+<text x="819.5500000000001" y="1195.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >tracer</text>
+<rect x="853.87" y="1180" width="50.2" height="22" rx="11" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".45"/>
+<text x="878.97" y="1195.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >evals</text>
+<text x="569.35" y="1228" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#B9A4FF" font-weight="800" text-anchor="start" letter-spacing="1.5">FERRAMENTAS</text>
+<rect x="569.35" y="1238" width="108.16000000000001" height="22" rx="11" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA" stroke-opacity=".45"/>
+<text x="623.4300000000001" y="1253.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >ultima_leitura</text>
+<rect x="683.51" y="1238" width="114.60000000000001" height="22" rx="11" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA" stroke-opacity=".45"/>
+<text x="740.81" y="1253.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >serie_historica</text>
+<rect x="804.11" y="1238" width="127.48" height="22" rx="11" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA" stroke-opacity=".45"/>
+<text x="867.85" y="1253.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >comparar_periodos</text>
+<rect x="937.59" y="1238" width="121.04" height="22" rx="11" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA" stroke-opacity=".45"/>
+<text x="998.11" y="1253.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >comparar_bairros</text>
+<rect x="1064.63" y="1238" width="121.04" height="22" rx="11" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA" stroke-opacity=".45"/>
+<text x="1125.15" y="1253.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >listar_anomalias</text>
+<rect x="569.35" y="1266" width="95.28" height="22" rx="11" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA" stroke-opacity=".45"/>
+<text x="616.99" y="1281.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >prever_serie</text>
+<rect x="670.63" y="1266" width="108.16000000000001" height="22" rx="11" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA" stroke-opacity=".45"/>
+<text x="724.71" y="1281.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >perfil_horario</text>
+<rect x="784.79" y="1266" width="75.96000000000001" height="22" rx="11" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA" stroke-opacity=".45"/>
+<text x="822.77" y="1281.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >cobertura</text>
+<rect x="866.75" y="1266" width="101.72000000000001" height="22" rx="11" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA" stroke-opacity=".45"/>
+<text x="917.61" y="1281.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >enviar_alerta</text>
+<rect x="974.47" y="1266" width="140.36" height="22" rx="11" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA" stroke-opacity=".45"/>
+<text x="1044.65" y="1281.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >gerar_relatorio_pdf</text>
+<rect x="1326.5" y="1066" width="397.5" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="1322.5" y="1060" width="397.5" height="150" rx="16" fill="url(#vidro)" stroke="#8A93A3" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="1322.5" y="1060" width="397.5" height="5" rx="2.5" fill="#8A93A3"/>
+<text x="1340.5" y="1092" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Google Gemini API</text>
+<rect x="1601.8" y="1076" width="104.2" height="20" rx="10" fill="#8A93A3" fill-opacity=".9"/>
+<text x="1653.9" y="1090" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Serviço externo</text>
+<text x="1340.5" y="1112" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >escolha automática e invisível</text>
+<rect x="1340.5" y="1126" width="127.48" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1404.24" y="1141.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >3.8-flash (forte)</text>
+<rect x="1473.98" y="1126" width="153.24" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1550.6" y="1141.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >3.5-flash-lite (leve)</text>
+<rect x="1340.5" y="1154" width="172.56" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1426.78" y="1169.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >3.1-flash-lite (reserva)</text>
+<rect x="1326.5" y="1246" width="397.5" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="1322.5" y="1240" width="397.5" height="150" rx="16" fill="url(#vidro)" stroke="#2F7BF6" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="1322.5" y="1240" width="397.5" height="5" rx="2.5" fill="#2F7BF6"/>
+<text x="1340.5" y="1272" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Relatório PDF</text>
+<rect x="1654.72" y="1256" width="51.28" height="20" rx="10" fill="#2F7BF6" fill-opacity=".9"/>
+<text x="1680.36" y="1270" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Python</text>
+<text x="1340.5" y="1292" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >reports/ · Modelo padrão v1.0</text>
+<rect x="1340.5" y="1306" width="75.96000000000001" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="1378.48" y="1321.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >ReportLab</text>
+<rect x="1422.46" y="1306" width="82.4" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="1463.66" y="1321.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >matplotlib</text>
+<rect x="1510.8600000000001" y="1306" width="88.84" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="1555.2800000000002" y="1321.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >19 gráficos</text>
+<rect x="1605.7" y="1306" width="82.4" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="1646.9" y="1321.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >10 páginas</text>
+<rect x="1340.5" y="1334" width="82.4" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="1381.7" y="1349.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >código RDA</text>
+<path d="M328.75,990 V1060" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="311.93" y="1014.0" width="33.64" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="328.75" y="1029.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >SQL</text>
+<path d="M925.0,990 V1060" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="843.5" y="1014.0" width="163.0" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="925.0" y="1029.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >consultas das ferramentas</text>
+<path d="M527.5,1360 H551.35" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="502.025" y="1349" width="74.80000000000001" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="539.425" y="1364" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >resultados</text>
+<path d="M1298.65,1198 H1322.5" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" marker-start="url(#ponta-ini)"/>
+<rect x="1255.535" y="1187" width="110.08000000000001" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="1310.575" y="1202" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >function calling</text>
+<path d="M1298.65,1378 H1322.5" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="1284.935" y="1367" width="51.28" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="1310.575" y="1382" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >resumo</text>
+<rect x="34" y="1480" width="72" height="150" rx="14" fill="#2F7BF6" fill-opacity=".10" stroke="#2F7BF6" stroke-opacity=".35"/>
+<text x="70" y="1510" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#2F7BF6" font-weight="800" text-anchor="middle" >06</text>
+<text x="70" y="1573.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#C9D1DB" font-weight="700" text-anchor="middle" transform="rotate(-90 70 1573.0)" letter-spacing="1.2">SERVIÇOS</text>
+<rect x="134" y="1486" width="588.3" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="130" y="1480" width="588.3" height="150" rx="16" fill="url(#vidro)" stroke="#2F7BF6" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="130" y="1480" width="588.3" height="5" rx="2.5" fill="#2F7BF6"/>
+<text x="148" y="1512" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >API FastAPI</text>
+<rect x="653.02" y="1496" width="51.28" height="20" rx="10" fill="#2F7BF6" fill-opacity=".9"/>
+<text x="678.66" y="1510" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Python</text>
+<text x="148" y="1532" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >api/ · uvicorn · também serve o site em :8000</text>
+<rect x="148" y="1546" width="43.760000000000005" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="169.88" y="1561.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >REST</text>
+<rect x="197.76" y="1546" width="133.92000000000002" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="264.72" y="1561.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >WebSocket /ao-vivo</text>
+<rect x="337.68" y="1546" width="50.2" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="362.78000000000003" y="1561.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >/chat</text>
+<rect x="393.88" y="1546" width="63.080000000000005" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="425.42" y="1561.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >/painel</text>
+<rect x="462.96000000000004" y="1546" width="88.84" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="507.38000000000005" y="1561.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >/relatorios</text>
+<rect x="557.8000000000001" y="1546" width="121.04" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="618.32" y="1561.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >/telegram/status</text>
+<rect x="746.15" y="1486" width="556.5" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="742.15" y="1480" width="556.5" height="150" rx="16" fill="url(#vidro)" stroke="#2AABEE" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="742.15" y="1480" width="556.5" height="5" rx="2.5" fill="#2AABEE"/>
+<text x="760.15" y="1512" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Bot do Telegram</text>
+<rect x="1221.6100000000001" y="1496" width="63.040000000000006" height="20" rx="10" fill="#2AABEE" fill-opacity=".9"/>
+<text x="1253.13" y="1510" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Telegram</text>
+<text x="760.15" y="1532" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >alerts/ · @Radariotbot · conversa padronizada</text>
+<rect x="760.15" y="1546" width="133.92000000000002" height="22" rx="11" fill="#2AABEE" fill-opacity=".14" stroke="#2AABEE" stroke-opacity=".45"/>
+<text x="827.11" y="1561.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Telethon (MTProto)</text>
+<rect x="900.0699999999999" y="1546" width="114.60000000000001" height="22" rx="11" fill="#2AABEE" fill-opacity=".14" stroke="#2AABEE" stroke-opacity=".45"/>
+<text x="957.3699999999999" y="1561.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Bot API (httpx)</text>
+<rect x="1020.67" y="1546" width="153.24" height="22" rx="11" fill="#2AABEE" fill-opacity=".14" stroke="#2AABEE" stroke-opacity=".45"/>
+<text x="1097.29" y="1561.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >saudação pelo horário</text>
+<rect x="760.15" y="1574" width="108.16000000000001" height="22" rx="11" fill="#2AABEE" fill-opacity=".14" stroke="#2AABEE" stroke-opacity=".45"/>
+<text x="814.23" y="1589.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >menu de botões</text>
+<rect x="874.31" y="1574" width="127.48" height="22" rx="11" fill="#2AABEE" fill-opacity=".14" stroke="#2AABEE" stroke-opacity=".45"/>
+<text x="938.05" y="1589.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >linguagem simples</text>
+<rect x="1007.79" y="1574" width="133.92000000000002" height="22" rx="11" fill="#2AABEE" fill-opacity=".14" stroke="#2AABEE" stroke-opacity=".45"/>
+<text x="1074.75" y="1589.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >0 tokens no padrão</text>
+<rect x="1326.5" y="1486" width="397.5" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="1322.5" y="1480" width="397.5" height="150" rx="16" fill="url(#vidro)" stroke="#2F7BF6" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="1322.5" y="1480" width="397.5" height="5" rx="2.5" fill="#2F7BF6"/>
+<text x="1340.5" y="1512" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Alertas automáticos</text>
+<rect x="1654.72" y="1496" width="51.28" height="20" rx="10" fill="#2F7BF6" fill-opacity=".9"/>
+<text x="1680.36" y="1510" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Python</text>
+<text x="1340.5" y="1532" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >template · 0 tokens · a cada 10 min</text>
+<rect x="1340.5" y="1546" width="75.96000000000001" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="1378.48" y="1561.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >anomalias</text>
+<rect x="1422.46" y="1546" width="82.4" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="1463.66" y="1561.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >limite OMS</text>
+<rect x="1510.8600000000001" y="1546" width="140.36" height="22" rx="11" fill="#2F7BF6" fill-opacity=".14" stroke="#2F7BF6" stroke-opacity=".45"/>
+<text x="1581.0400000000002" y="1561.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >todos os assinantes</text>
+<path d="M775.54,1390 V1435.0 H424.15 V1480" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="366.16999999999996" y="1424.0" width="115.96000000000001" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="424.15" y="1439.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >respostas do chat</text>
+<path d="M1149.19,1390 V1435.0 H1020.4 V1480" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" marker-start="url(#ponta-ini)"/>
+<rect x="965.36" y="1424.0" width="110.08000000000001" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="1020.4" y="1439.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >perguntas do bot</text>
+<path d="M1521.25,1390 V1435.0 H1561.25 V1480" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<path d="M1322.5,1555 H1298.65" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="1287.875" y="1544" width="45.400000000000006" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="1310.575" y="1559" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >envia</text>
+<rect x="34" y="1720" width="72" height="150" rx="14" fill="#22B8D9" fill-opacity=".10" stroke="#22B8D9" stroke-opacity=".35"/>
+<text x="70" y="1750" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#22B8D9" font-weight="800" text-anchor="middle" >07</text>
+<text x="70" y="1813.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#C9D1DB" font-weight="700" text-anchor="middle" transform="rotate(-90 70 1813.0)" letter-spacing="1.2">USUÁRIOS</text>
+<rect x="134" y="1726" width="588.3" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="130" y="1720" width="588.3" height="150" rx="16" fill="url(#vidro)" stroke="#22B8D9" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="130" y="1720" width="588.3" height="5" rx="2.5" fill="#22B8D9"/>
+<text x="148" y="1752" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Dashboard web</text>
+<rect x="629.5" y="1736" width="74.80000000000001" height="20" rx="10" fill="#22B8D9" fill-opacity=".9"/>
+<text x="666.9" y="1750" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >JavaScript</text>
+<text x="148" y="1772" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >frontend/ · responsivo (celular, tablet, desktop) · 7 telas</text>
+<rect x="148" y="1786" width="69.52000000000001" height="22" rx="11" fill="#22B8D9" fill-opacity=".14" stroke="#22B8D9" stroke-opacity=".45"/>
+<text x="182.76" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >React 18</text>
+<rect x="223.52" y="1786" width="43.760000000000005" height="22" rx="11" fill="#22B8D9" fill-opacity=".14" stroke="#22B8D9" stroke-opacity=".45"/>
+<text x="245.4" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Vite</text>
+<rect x="273.28000000000003" y="1786" width="69.52000000000001" height="22" rx="11" fill="#22B8D9" fill-opacity=".14" stroke="#22B8D9" stroke-opacity=".45"/>
+<text x="308.04" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Tailwind</text>
+<rect x="348.80000000000007" y="1786" width="88.84" height="22" rx="11" fill="#22B8D9" fill-opacity=".14" stroke="#22B8D9" stroke-opacity=".45"/>
+<text x="393.2200000000001" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >MapLibre GL</text>
+<rect x="443.6400000000001" y="1786" width="63.080000000000005" height="22" rx="11" fill="#22B8D9" fill-opacity=".14" stroke="#22B8D9" stroke-opacity=".45"/>
+<text x="475.1800000000001" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >ECharts</text>
+<rect x="512.7200000000001" y="1786" width="75.96000000000001" height="22" rx="11" fill="#22B8D9" fill-opacity=".14" stroke="#22B8D9" stroke-opacity=".45"/>
+<text x="550.7000000000002" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >WebSocket</text>
+<rect x="746.15" y="1726" width="556.5" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="742.15" y="1720" width="556.5" height="150" rx="16" fill="url(#vidro)" stroke="#2AABEE" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="742.15" y="1720" width="556.5" height="5" rx="2.5" fill="#2AABEE"/>
+<text x="760.15" y="1752" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Telegram</text>
+<rect x="1221.6100000000001" y="1736" width="63.040000000000006" height="20" rx="10" fill="#2AABEE" fill-opacity=".9"/>
+<text x="1253.13" y="1750" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Telegram</text>
+<text x="760.15" y="1772" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >app oficial / Unigram · celular e computador</text>
+<rect x="760.15" y="1786" width="140.36" height="22" rx="11" fill="#2AABEE" fill-opacity=".14" stroke="#2AABEE" stroke-opacity=".45"/>
+<text x="830.3299999999999" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >MTProto 149.154.x.x</text>
+<rect x="906.51" y="1786" width="82.4" height="22" rx="11" fill="#2AABEE" fill-opacity=".14" stroke="#2AABEE" stroke-opacity=".45"/>
+<text x="947.71" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >assinantes</text>
+<rect x="994.91" y="1786" width="63.080000000000005" height="22" rx="11" fill="#2AABEE" fill-opacity=".14" stroke="#2AABEE" stroke-opacity=".45"/>
+<text x="1026.45" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >alertas</text>
+<rect x="1063.99" y="1786" width="159.68" height="22" rx="11" fill="#2AABEE" fill-opacity=".14" stroke="#2AABEE" stroke-opacity=".45"/>
+<text x="1143.83" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >perguntas em português</text>
+<rect x="1326.5" y="1726" width="397.5" height="150" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="1322.5" y="1720" width="397.5" height="150" rx="16" fill="url(#vidro)" stroke="#8A93A3" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="1322.5" y="1720" width="397.5" height="5" rx="2.5" fill="#8A93A3"/>
+<text x="1340.5" y="1752" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Download do PDF</text>
+<rect x="1601.8" y="1736" width="104.2" height="20" rx="10" fill="#8A93A3" fill-opacity=".9"/>
+<text x="1653.9" y="1750" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Serviço externo</text>
+<text x="1340.5" y="1772" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >baixado pelo dashboard</text>
+<rect x="1340.5" y="1786" width="82.4" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1381.7" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >10 páginas</text>
+<rect x="1428.9" y="1786" width="88.84" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1473.3200000000002" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >19 gráficos</text>
+<rect x="1523.74" y="1786" width="82.4" height="22" rx="11" fill="#8A93A3" fill-opacity=".14" stroke="#8A93A3" stroke-opacity=".45"/>
+<text x="1564.94" y="1801.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >código RDA</text>
+<path d="M424.15,1630 V1720" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" marker-start="url(#ponta-ini)"/>
+<rect x="369.10999999999996" y="1664.0" width="110.08000000000001" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="424.15" y="1679.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >REST + WebSocket</text>
+<path d="M1020.4,1630 V1720" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" marker-start="url(#ponta-ini)"/>
+<rect x="991.8199999999999" y="1664.0" width="57.160000000000004" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="1020.4" y="1679.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >MTProto</text>
+<path d="M630.055,1630 V1652 H1521.25 V1720" fill="none" stroke="#5B6575" stroke-width="2" marker-end="url(#ponta)" />
+<rect x="1442.69" y="1641" width="157.12" height="21" rx="10.5" fill="#0D1117" stroke="#5B6575" stroke-opacity=".9"/>
+<text x="1521.25" y="1656" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#C9D1DB" font-weight="600" text-anchor="middle" >GET /relatorios/{id}/pdf</text>
+<rect x="34" y="1960" width="72" height="120" rx="14" fill="#64748B" fill-opacity=".10" stroke="#64748B" stroke-opacity=".35"/>
+<text x="70" y="1990" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#64748B" font-weight="800" text-anchor="middle" >08</text>
+<text x="70" y="2038.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#C9D1DB" font-weight="700" text-anchor="middle" transform="rotate(-90 70 2038.0)" letter-spacing="1.2">INFRA</text>
+<rect x="134" y="1966" width="1590" height="120" rx="16" fill="#000" fill-opacity=".35"/>
+<rect x="130" y="1960" width="1590" height="120" rx="16" fill="url(#vidro)" stroke="#64748B" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="130" y="1960" width="1590" height="5" rx="2.5" fill="#64748B"/>
+<text x="148" y="1992" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#FFFFFF" font-weight="700" text-anchor="start" >Infraestrutura, qualidade e segurança</text>
+<rect x="1660.6" y="1976" width="45.400000000000006" height="20" rx="10" fill="#64748B" fill-opacity=".9"/>
+<text x="1683.3" y="1990" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#07090D" font-weight="700" text-anchor="middle" >Infra</text>
+<text x="148" y="2012" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9AA3B2" font-weight="400" text-anchor="start" >um docker compose up sobe tudo localmente · Blueprint para o Render · segredos só no .env</text>
+<rect x="148" y="2026" width="108.16000000000001" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="202.08" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Docker Compose</text>
+<rect x="262.16" y="2026" width="307.8" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="416.06000000000006" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >GitHub Actions: ruff · pytest · build · evals</text>
+<rect x="575.96" y="2026" width="275.6" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="713.76" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Render: web · worker · static · postgres</text>
+<rect x="857.5600000000001" y="2026" width="75.96000000000001" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="895.5400000000001" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >61 testes</text>
+<rect x="939.5200000000001" y="2026" width="82.4" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="980.7200000000001" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >evals 100%</text>
+<rect x="1027.92" y="2026" width="121.04" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="1088.44" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >.env fora do Git</text>
+<rect x="1154.96" y="2026" width="50.2" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="1180.06" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >Wokwi</text>
+<rect x="1211.16" y="2026" width="82.4" height="22" rx="11" fill="#64748B" fill-opacity=".14" stroke="#64748B" stroke-opacity=".45"/>
+<text x="1252.3600000000001" y="2041.0" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#E8ECF1" font-weight="500" text-anchor="middle" >PlatformIO</text>
+</svg>

@@ -3,6 +3,7 @@ import { api } from "../api.js";
 import { useAgora } from "../hooks.js";
 import { rotuloMetrica } from "../cores.js";
 import BotaoRelatorio from "./BotaoRelatorio.jsx";
+import { localDe } from "../telas/comum.jsx";
 
 const TITULOS = { painel: "Painel", comparar: "Comparar períodos", previsao: "Previsão", sensores: "Sensores",
                   alertas: "Alertas", relatorios: "Relatórios", analista: "Analista de dados" };
@@ -21,7 +22,7 @@ export default function TopBar({ filtro, totalSensores, tela, onIrPara }) {
     return () => clearInterval(id);
   }, []);
 
-  const local = filtro.area ? "Área do mapa" : filtro.bairro || "São Paulo";
+  const local = localDe(filtro);
 
   return (
     <header className="vidro h-14 px-3 sm:px-4 flex items-center gap-2 sm:gap-3 animate-entrar">

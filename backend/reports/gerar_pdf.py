@@ -246,7 +246,8 @@ def gerar(f: FiltroAnalise, secoes: list[str] | None = None, codigo: str | None 
     g = graficos.gerar_todos(d)
     r, c, p = d["resumo"], d["comparacao"], d["previsao"]
     m, u = f.metrica, UNI[f.metrica]
-    local = f.bairro or ("Área selecionada no mapa" if f.tem_area else "São Paulo · todos os bairros")
+    local = (f.bairro and f"{f.bairro}, {f.cidade or 'São Paulo'}") or f.cidade or (
+        "Área selecionada no mapa" if f.tem_area else "Estado de São Paulo")
     periodo = f"{d['ini']:%d/%m/%Y} a {d['fim']:%d/%m/%Y}"
     comparado = f"{d['ini_b']:%d/%m/%Y} a {d['fim_b']:%d/%m/%Y}"
     agora = datetime.now(timezone.utc)

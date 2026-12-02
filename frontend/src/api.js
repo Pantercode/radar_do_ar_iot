@@ -18,7 +18,8 @@ async function req(caminho, opcoes = {}) {
 // Filtro da tela → FiltroAnalise do backend (inclui a área do mapa, se ligada)
 export function paraFiltroApi(f, extra = {}) {
   return {
-    metrica: f.metrica, dias: f.dias, bairro: f.bairro || null, horizonte_dias: f.horizonte,
+    metrica: f.metrica, dias: f.dias, cidade: f.cidade || null, bairro: f.bairro || null,
+    horizonte_dias: f.horizonte,
     ...(f.area ? { lat_min: f.area.latMin, lat_max: f.area.latMax, lon_min: f.area.lonMin, lon_max: f.area.lonMax } : {}),
     ...extra,
   };
@@ -34,7 +35,8 @@ export const api = {
   sensores: (metrica = "pm25") => req(`/sensores?metrica=${metrica}`),
   serieSensor: (sensor_id, metrica = "pm25") => req(`/series?${qs({ sensor_id, metrica })}`),
   anomalias: (horas = 24) => req(`/anomalias?horas=${horas}`),
-  bairros: () => req("/bairros"),
+  bairros: (cidade) => req(`/bairros${cidade ? `?cidade=${encodeURIComponent(cidade)}` : ""}`),
+  cidades: (metrica = "pm25") => req(`/cidades?metrica=${metrica}`),
   exemplos: () => req("/chat/exemplos"),
   chat: (pergunta, sessao_id, publico) =>
     req("/chat", { method: "POST", body: JSON.stringify({ pergunta, sessao_id, publico }) }),

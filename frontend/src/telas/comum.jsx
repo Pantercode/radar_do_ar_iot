@@ -1,6 +1,8 @@
 // Peças comuns das telas.
 
-export const localDe = (f) => (f.area ? "Área do mapa" : f.bairro || "Todos os bairros");
+/** Rótulo legível do recorte atual (área do mapa > bairro > cidade > estado). */
+export const localDe = (f) =>
+  f.area ? "Área do mapa" : f.bairro ? `${f.bairro}, ${f.cidade || "São Paulo"}` : f.cidade || "Estado de São Paulo";
 
 export function Cartao({ titulo, subtitulo, icone, cor = "text-ciano bg-ciano/15", acoes, children, className = "", atraso = "0s" }) {
   return (

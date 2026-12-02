@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛰️ Radar do Ar
+# Radar do Ar
 
 ### Plataforma IoT de qualidade do ar com um Analista de dados em IA que **não inventa números**
 
@@ -24,38 +24,38 @@ Sensores públicos + ESP32 próprio → pipeline em Python → API em tempo real
 
 <br><br>
 
-| 🎯 Acurácia do agente | 🪙 Tokens por pergunta | 🧪 Testes do harness | 🔢 Números sem fonte |
+| Acurácia do agente | Tokens por pergunta | Testes do harness | Números sem fonte |
 |:---:|:---:|:---:|:---:|
-| **100%** (10/10 evals) | **1 114** (meta ≤ 2 500) | **38 passando** | **0** publicados |
+| **100%** (10/10 evals) | **1 114** (meta ≤ 2 500) | **61 passando** | **0** publicados |
 
 <sub>Resultado de <code>python -m agent.evals.run_evals</code> em 01/12/2026, com Gemini real e dados fixos.</sub>
 
 <br>
 
-**[🖥️ Telas](#-dashboard)** · **[📱 Celular](#-responsivo)** · **[📄 Relatório PDF](#-relatório-pdf-padronizado)** · **[🛡️ Harness](#-o-harness-do-agente-o-coração-do-projeto)** · **[☁️ Deploy](#-deploy-no-render)**
+**[Telas](#dashboard)** · **[Celular](#responsivo)** · **[Relatório PDF](#relatório-pdf-padronizado)** · **[Harness](#o-harness-do-agente-o-coração-do-projeto)** · **[Deploy](#deploy-no-render)**
 
 </div>
 
 ---
 
-## 📑 Sumário
+## Sumário
 
-- [O problema](#-o-problema)
-- [Arquitetura](#-arquitetura)
-- [O harness do agente](#-o-harness-do-agente-o-coração-do-projeto)
-- [Regras de tokens](#-regras-de-consumo-mínimo-de-tokens) · [Regras do agente](REGRAS_AGENTE.md)
-- [Dashboard](#-dashboard) · [Responsivo](#-responsivo)
-- [Relatório PDF padronizado](#-relatório-pdf-padronizado)
-- [Rodando localmente](#-rodando-localmente)
-- [Deploy no Render](#-deploy-no-render)
-- [Estrutura do repositório](#-estrutura-do-repositório)
-- [API](#-api)
-- [Roadmap](#-roadmap)
-- [Decisões técnicas](#-decisões-técnicas)
+- [O problema](#o-problema)
+- [Arquitetura](#arquitetura)
+- [O harness do agente](#o-harness-do-agente-o-coração-do-projeto)
+- [Regras de tokens](#regras-de-consumo-mínimo-de-tokens) · [Regras do agente](REGRAS_AGENTE.md)
+- [Dashboard](#dashboard) · [Responsivo](#responsivo)
+- [Relatório PDF padronizado](#relatório-pdf-padronizado)
+- [Rodando localmente](#rodando-localmente)
+- [Deploy no Render](#deploy-no-render)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [API](#api)
+- [Roadmap](#roadmap)
+- [Decisões técnicas](#decisões-técnicas)
 
 ---
 
-## 🌫️ O problema
+## O problema
 
 Dados de qualidade do ar **existem**, mas estão espalhados em APIs diferentes, sem contexto e difíceis de interpretar
 para quem não é especialista. O Radar do Ar junta tudo num lugar só e coloca um analista que responde em português
@@ -64,42 +64,51 @@ simples, com a confiança da resposta e o que fazer.
 > **"Hoje é um bom dia para correr em São Paulo?"**
 > → *"Sim, o ar está bom: a mediana de PM2.5 é 12,4 µg/m³ em 38 sensores, abaixo do limite de 15 da OMS.
 > Confiança alta: muitos sensores concordam. Prefira o período da manhã."*
-> <sub>Bastidores (só no trace, nunca na tela): `799 tokens · ultima_leitura · modelo leve · números verificados ✓`</sub>
+> <sub>Bastidores (só no trace, nunca na tela): `799 tokens · ultima_leitura · modelo leve · números verificados `</sub>
 
 > **"Nós temos dados de Minas Gerais?"**
 > → *"Ainda não temos dados de Minas Gerais. O Radar do Ar monitora a cidade de São Paulo. Você pode consultar os bairros de São Paulo ou sugerir a expansão."*
 
 ---
 
-## 🏗️ Arquitetura
+## Arquitetura
+
+<p align="center">
+  <a href="docs/img/arquitetura.svg"><img src="docs/img/arquitetura.png" alt="Organograma da arquitetura do Radar do Ar, do sensor ao Telegram, com todas as stacks" width="100%"></a>
+  <br><sub>Organograma completo em 8 camadas, do sensor ao Telegram, com todas as stacks. Clique para abrir em SVG. Gerado por <code>python docs/gerar_arquitetura.py</code>.</sub>
+</p>
+
+<details>
+<summary><b>Versão em Mermaid (fluxo resumido)</b></summary>
+
 
 ```mermaid
 flowchart TB
-    subgraph FONTES["📡 Fontes"]
-        ESP["🔧 ESP32<br/><sub>C++ · PM2.5, temp, umidade</sub>"]
-        SC["🌍 Sensor.Community<br/><sub>5 min · sem chave</sub>"]
-        OAQ["🏛️ OpenAQ v3<br/><sub>30 min · estações oficiais</sub>"]
-        INM["🌦️ INMET<br/><sub>1 h · clima</sub>"]
+    subgraph FONTES["Fontes"]
+        ESP["ESP32<br/><sub>C++ · PM2.5, temp, umidade</sub>"]
+        SC["Sensor.Community<br/><sub>5 min · sem chave</sub>"]
+        OAQ["OpenAQ v3<br/><sub>30 min · estações oficiais</sub>"]
+        INM["INMET<br/><sub>1 h · clima</sub>"]
     end
 
-    ESP -- MQTT/TLS --> BRK["📨 Broker MQTT<br/><sub>Mosquitto · HiveMQ</sub>"]
+    ESP -- MQTT/TLS --> BRK["Broker MQTT<br/><sub>Mosquitto · HiveMQ</sub>"]
     BRK --> COL
-    SC & OAQ & INM -- HTTP/JSON --> COL["⬇️ Coletores<br/><sub>httpx · paho-mqtt · APScheduler</sub>"]
+    SC & OAQ & INM -- HTTP/JSON --> COL["⬇ Coletores<br/><sub>httpx · paho-mqtt · APScheduler</sub>"]
 
-    COL --> PIPE["🧹 Pipeline<br/><sub>normaliza · UTC · faixas físicas · anomalias</sub>"]
-    PIPE --> DB[("🗄️ Postgres / TimescaleDB<br/><sub>leituras · agregados hora/dia</sub>")]
+    COL --> PIPE["Pipeline<br/><sub>normaliza · UTC · faixas físicas · anomalias</sub>"]
+    PIPE --> DB[(" Postgres / TimescaleDB<br/><sub>leituras · agregados hora/dia</sub>")]
 
-    DB --> API["⚡ FastAPI<br/><sub>REST + WebSocket</sub>"]
+    DB --> API["FastAPI<br/><sub>REST + WebSocket</sub>"]
     DB --> AG
 
-    subgraph AG["🧠 Analista de dados"]
-        H["🛡️ Harness"] --> GEM["✨ Gemini<br/><sub>function calling manual</sub>"]
+    subgraph AG["Analista de dados"]
+        H["Harness"] --> GEM["Gemini<br/><sub>function calling manual</sub>"]
     end
 
     API <--> AG
-    API -- REST + WS --> FE["🖥️ Dashboard<br/><sub>React · MapLibre · ECharts</sub>"]
-    PIPE -- anomalia --> TG["📲 Telegram<br/><sub>@Radariotbot</sub>"]
-    AG -- relatório --> PDF["📄 PDF<br/><sub>ReportLab · modelo padrão</sub>"]
+    API -- REST + WS --> FE["Dashboard<br/><sub>React · MapLibre · ECharts</sub>"]
+    PIPE -- anomalia --> TG["Telegram<br/><sub>@Radariotbot</sub>"]
+    AG -- relatório --> PDF["PDF<br/><sub>ReportLab · modelo padrão</sub>"]
 
     classDef cpp fill:#fde8e1,stroke:#e8590c,color:#000
     classDef py fill:#e3effd,stroke:#2f7bf6,color:#000
@@ -113,50 +122,137 @@ flowchart TB
     class H,GEM ia
 ```
 
+</details>
+
+### Stack completa
+
+Resumo por camada:
+
 | Camada | Linguagem | Ferramentas |
 |---|---|---|
-| 🔧 Dispositivo | C++ | Firmware Arduino/PlatformIO (PubSubClient, ArduinoJson, DHT22, Wokwi) + **simulador C++17 com MQTT próprio** |
-| 📨 Mensageria | — | Mosquitto (local) · HiveMQ Cloud com TLS (produção) |
-| ⬇️ Ingestão | Python | httpx, paho-mqtt, APScheduler |
-| 🧹 Pipeline | Python | Pydantic, numpy, pandas (z-score robusto, limite OMS) |
-| 🗄️ Banco | SQL | PostgreSQL + TimescaleDB (com modo Postgres puro para o Render) |
-| ⚡ API | Python | FastAPI, SQLAlchemy, WebSocket |
-| 🧠 Agente | Python | `google-genai` com **harness próprio** |
-| 📊 Análise | Python | Mann-Kendall, Sen's slope, block bootstrap, Holt/AutoETS, conformal |
-| 📄 Relatório | Python | ReportLab (modelo padrão v1.0), matplotlib, statsmodels |
-| 🖥️ Frontend | JavaScript | React + Vite, Tailwind, MapLibre GL, ECharts |
-| 🚀 Infra | — | Docker Compose, GitHub Actions, Render Blueprint |
+| Dispositivo | C++ | Firmware Arduino/PlatformIO + **simulador C++17 com cliente MQTT próprio** |
+| Mensageria | — | Mosquitto (local) · HiveMQ Cloud com TLS (produção) |
+| Ingestão | Python | httpx, paho-mqtt, APScheduler, Pydantic |
+| Pipeline | Python | Pydantic, numpy, pandas |
+| Banco | SQL | PostgreSQL 16 + TimescaleDB (modo Postgres puro no Render) |
+| API | Python | FastAPI, uvicorn, SQLAlchemy, WebSocket |
+| Agente | Python | google-genai (Gemini) com **harness próprio** |
+| Análise | Python | statsmodels, statsforecast, numpy, pandas |
+| Relatório | Python | ReportLab, matplotlib |
+| Telegram | Python | Telethon (MTProto) e Bot API via httpx |
+| Frontend | JavaScript | React, Vite, Tailwind, MapLibre GL, ECharts |
+| Infra | — | Docker, Docker Compose, GitHub Actions, Render |
+
+#### Linguagens
+
+| Linguagem | Versão | Onde | Para quê |
+|---|---|---|---|
+| **Python** | 3.12 (Docker) · 3.14 (testado localmente) | `backend/` | ingestão, pipeline, análises, API, agente, PDF, bot |
+| **C++** | C++17 · Arduino (C++11/14) | `device/` | firmware do ESP32 e simulador nativo |
+| **JavaScript** | ES2022 + JSX | `frontend/` | dashboard |
+| **SQL** | PostgreSQL 16 | `backend/db/` | schema, hypertables, agregados contínuos |
+| **HTML/CSS** | Tailwind 3 | `frontend/` | layout e tema escuro |
+| **YAML** | — | `docker-compose.yml`, `render.yaml`, `.github/` | infraestrutura e CI |
+
+#### Python (backend)
+
+| Biblioteca | Versão | Papel no projeto |
+|---|---|---|
+| FastAPI | 0.165 | API REST e WebSocket (`/painel`, `/chat`, `/ao-vivo`, `/relatorios`) |
+| uvicorn | 0.55 | servidor ASGI da API (e do site em `:8000`) |
+| Pydantic / pydantic-settings | 2.14 / 2.16 | modelo `Leitura`, `FiltroAnalise`, validação e configuração via `.env` |
+| SQLAlchemy | 2.1 | acesso ao banco com SQL parametrizado |
+| psycopg | 3.3 | driver PostgreSQL |
+| httpx | 0.28 | coletores HTTP (Sensor.Community, OpenAQ, INMET, Open-Meteo) e Bot API |
+| paho-mqtt | 2.2 | consumidor do tópico `radar/+/leituras` |
+| APScheduler | 3.11 | agenda dos coletores e do pós-processamento |
+| google-genai | 3.6 | SDK do Gemini (function calling manual, dentro do harness) |
+| numpy | 2.5 | z-score robusto, Mann-Kendall, bootstrap, previsão |
+| pandas | 2.3 | séries temporais e agregações das análises |
+| statsmodels | 0.15 | decomposição STL (tendência e padrão semanal) |
+| statsforecast | 2.1 | previsão AutoETS (com fallback Holt amortecido em numpy) |
+| ReportLab | 5.1 | geração do PDF padronizado (Python puro) |
+| matplotlib | 3.11 | os 19 gráficos do relatório |
+| Telethon | 1.46 | bot do Telegram pela rota MTProto |
+| pytest | 9.2 | 61 testes (sem rede e sem token) |
+| ruff | 0.17 | lint (pyflakes, pycodestyle, isort, bugbear) |
+
+#### C++ (dispositivo)
+
+| Ferramenta | Versão | Papel no projeto |
+|---|---|---|
+| PlatformIO + framework Arduino | espressif32 | build e upload do firmware |
+| PubSubClient | 2.8 | cliente MQTT do ESP32 |
+| ArduinoJson | 7 | monta o JSON da leitura |
+| DHT sensor library + Adafruit Unified Sensor | 1.4 / 1.1 | temperatura e umidade (DHT22) |
+| WiFi.h / WiFiClientSecure | core ESP32 | conexão Wi-Fi e MQTT com TLS |
+| Wokwi | — | simulação do ESP32 com DHT22 e potenciômetro |
+| **Simulador nativo** (C++17, STL, sockets POSIX/Winsock) | — | 4 dispositivos virtuais; **cliente MQTT 3.1.1 escrito à mão** (`device/sim/mqtt_min.hpp`) |
+| g++ (Alpine) | 13 | compila o simulador em binário estático dentro do Docker |
+
+#### JavaScript (frontend)
+
+| Biblioteca | Versão | Papel no projeto |
+|---|---|---|
+| React | 18.3 | interface (7 telas, componentes, estado) |
+| Vite + @vitejs/plugin-react | 6.0 / 4.3 | build e servidor de desenvolvimento com proxy para a API |
+| Tailwind CSS + PostCSS + Autoprefixer | 3.4 / 8.4 / 10.4 | tema escuro, vidro, responsividade |
+| MapLibre GL | 4.7 | mapa 3D arrastável, sensores com halo e "filtrar por esta área" |
+| ECharts | 5.5 | série com previsão, perfil horário, tendência |
+
+#### Dados, infraestrutura e serviços
+
+| Ferramenta | Papel no projeto |
+|---|---|
+| PostgreSQL 16 + TimescaleDB | hypertable `leituras` e agregados contínuos por hora e dia |
+| Eclipse Mosquitto 2 | broker MQTT local |
+| HiveMQ Cloud | broker MQTT com TLS em produção (o Render não expõe a porta 1883) |
+| Docker e Docker Compose | banco, broker, API, worker, frontend e simulador C++ |
+| GitHub Actions | lint, testes, build do frontend e evals do agente |
+| Render (Blueprint) | deploy: web service, background worker, static site e Postgres |
+
+#### APIs e fontes externas
+
+| Serviço | Uso |
+|---|---|
+| Google Gemini (3.8-flash, 3.5-flash-lite, 3.1-flash-lite) | Analista de dados; escolha de modelo automática |
+| Open-Meteo Air Quality (modelo CAMS) e Forecast | PM2.5, PM10, temperatura, umidade e chuva de **50 cidades do estado** |
+| Sensor.Community | sensores comunitários reais |
+| OpenAQ v3 | estações oficiais (requer chave) |
+| INMET | estações meteorológicas automáticas |
+| Telegram (MTProto e Bot API) | bot @Radariotbot e alertas |
+| CARTO Basemaps / OpenStreetMap | mapa base escuro |
 
 ---
 
-## 🛡️ O harness do agente (o coração do projeto)
+## O harness do agente (o coração do projeto)
 
 Um LLM sozinho é caro, imprevisível e às vezes inventa números. O **harness** é a camada de Python em volta do Gemini que
 resolve isso **com código, não com prompt**. Cada módulo tem uma responsabilidade e testes próprios.
 
 ```mermaid
 flowchart LR
-    Q(["❓ Pergunta"]) --> G{"🚧 guardrails<br/><sub>tema · tamanho · injeção</sub>"}
-    G -- recusa --> R0(["💬 resposta<br/><b>0 tokens</b>"])
-    G --> C{"⚡ cache<br/><sub>TTL 10 min</sub>"}
+    Q(["Pergunta"]) --> G{" guardrails<br/><sub>tema · tamanho · injeção</sub>"}
+    G -- recusa --> R0(["resposta<br/><b>0 tokens</b>"])
+    G --> C{" cache<br/><sub>TTL 10 min</sub>"}
     C -- hit --> R0
-    C --> B{"💰 budget<br/><sub>diário · por chamada</sub>"}
+    C --> B{" budget<br/><sub>diário · por chamada</sub>"}
     B -- esgotado --> R0
-    B --> RT["🧭 router<br/><sub>só as ferramentas<br/>necessárias</sub>"]
-    RT --> M["🧠 memory<br/><sub>3 turnos</sub>"]
+    B --> RT["router<br/><sub>só as ferramentas<br/>necessárias</sub>"]
+    RT --> M["memory<br/><sub>3 turnos</sub>"]
     M --> L
 
-    subgraph LOOP["🔁 loop de function calling (≤ 4 passos)"]
-        L["✨ llm<br/><sub>cadeia de modelos<br/>+ disjuntor</sub>"] -- chamada --> V["✅ validar args"]
-        V --> T["🔧 ferramenta<br/><sub>SQL + estatística</sub>"]
-        T --> K["🗜️ compactor<br/><sub>JSON enxuto</sub>"]
+    subgraph LOOP["loop de function calling (≤ 4 passos)"]
+        L["llm<br/><sub>cadeia de modelos<br/>+ disjuntor</sub>"] -- chamada --> V["validar args"]
+        V --> T["ferramenta<br/><sub>SQL + estatística</sub>"]
+        T --> K["compactor<br/><sub>JSON enxuto</sub>"]
         K --> L
     end
 
-    L -- texto --> VF{"🔍 verifier<br/><sub>todo número<br/>existe nos dados?</sub>"}
-    VF -- não --> CR["✏️ 1 correção"] --> VF2(["⚠️ aviso se<br/>ainda falhar"])
-    VF -- sim --> OUT(["✅ resposta verificada"])
-    OUT -.-> TR[("📝 tracer<br/><sub>JSONL</sub>")]
+    L -- texto --> VF{" verifier<br/><sub>todo número<br/>existe nos dados?</sub>"}
+    VF -- não --> CR["1 correção"] --> VF2(["aviso se<br/>ainda falhar"])
+    VF -- sim --> OUT(["resposta verificada"])
+    OUT -.-> TR[(" tracer<br/><sub>JSONL</sub>")]
 ```
 
 | # | Módulo | O que faz | Por que importa |
@@ -174,7 +270,7 @@ flowchart LR
 | 11 | [`runner.py`](backend/agent/harness/runner.py) | Orquestra tudo; força resposta sem ferramentas no último passo | Nunca entra em loop infinito |
 | 12 | [`evals/`](backend/agent/evals/) | 10+ casos com Gemini real e ferramentas de dados fixos | Reprova o CI se acurácia < 95% ou tokens > 2 500 |
 
-### 🔁 Cadeia de modelos com disjuntor
+### Cadeia de modelos com disjuntor
 
 ```mermaid
 sequenceDiagram
@@ -187,12 +283,12 @@ sequenceDiagram
     A-->>H: 429 · cota diária (retryDelay 8h)
     Note over H,A: disjuntor abre: A bloqueado até o reset<br/>(sem esperar, sem nova tentativa)
     H->>B: mesma chamada
-    B-->>H: resposta ✓
+    B-->>H: resposta 
     H->>B: próximas perguntas vão direto para B
     Note over H,C: se B também esgotar → C<br/>se todos esgotarem → resposta de limite (0 chamadas)
 ```
 
-### 🐛 Bugs reais que o harness pegou durante o desenvolvimento
+### Bugs reais que o harness pegou durante o desenvolvimento
 
 | Sintoma | Quem detectou | Correção |
 |---|---|---|
@@ -203,7 +299,7 @@ sequenceDiagram
 
 ---
 
-## 🪙 Regras de consumo mínimo de tokens
+## Regras de consumo mínimo de tokens
 
 As regras completas estão em **[`REGRAS_TOKENS.md`](REGRAS_TOKENS.md)** (custo) e **[`REGRAS_AGENTE.md`](REGRAS_AGENTE.md)** (autonomia: o agente escolhe ferramentas e modelo sozinho, e **o usuário final nunca vê modelo, tokens ou ferramentas**). Cada regra é aplicada por código e coberta por teste.
 
@@ -227,7 +323,7 @@ pie showData title Onde os tokens NÃO são gastos
 
 ---
 
-## 🖥️ Dashboard
+## Dashboard
 
 Tema escuro com **mapa em tela cheia ao fundo** (arrastável) e painéis de vidro flutuando por cima.
 Todas as imagens abaixo são capturas do app rodando com os dados de demonstração.
@@ -252,29 +348,29 @@ Todas as imagens abaixo são capturas do app rodando com os dados de demonstraç
 
 | Efeito | Onde |
 |---|---|
-| 🌊 Mapa escuro arrastável com inclinação 3D e câmera que gira na abertura | `Mapa.jsx` |
-| 🗺️ **"Filtrar por esta área"**: arraste/dê zoom e todos os números passam a valer só para a área visível | `MapaControles.jsx` |
-| 💫 Sensores com **halo pulsante** na cor da qualidade do ar, atualizados ao vivo por WebSocket | `Mapa.jsx` |
-| 🧊 Painéis de vidro (`backdrop-blur`) que sobem no hover com brilho ciano | `index.css` |
-| 🔢 KPIs com **números que contam** até o valor e minigráficos com brilho | `KPIs.jsx` |
-| 📈 Série com linha luminosa, previsão violeta e faixa de 90% | `Graficos.jsx` |
-| 🎬 Entrada escalonada de todos os cards e esqueletos de carregamento | `animate-entrar` |
-| 🔔 Alertas de anomalia que **deslizam** e somem sozinhos | `Alertas.jsx` |
+| Mapa escuro arrastável com inclinação 3D e câmera que gira na abertura | `Mapa.jsx` |
+| **"Filtrar por esta área"**: arraste/dê zoom e todos os números passam a valer só para a área visível | `MapaControles.jsx` |
+| Sensores com **halo pulsante** na cor da qualidade do ar, atualizados ao vivo por WebSocket | `Mapa.jsx` |
+| Painéis de vidro (`backdrop-blur`) que sobem no hover com brilho ciano | `index.css` |
+| KPIs com **números que contam** até o valor e minigráficos com brilho | `KPIs.jsx` |
+| Série com linha luminosa, previsão violeta e faixa de 90% | `Graficos.jsx` |
+| Entrada escalonada de todos os cards e esqueletos de carregamento | `animate-entrar` |
+| Alertas de anomalia que **deslizam** e somem sozinhos | `Alertas.jsx` |
 
 **Paleta**
 
-| | Token | Hex | Uso |
-|:-:|---|---|---|
-| ⬛ | `noite` | `#07090D` | fundo |
-| 🟦 | `ciano` | `#22B8D9` | série observada, destaques, mapa |
-| 🔵 | `azul` | `#2F7BF6` | item ativo, botão principal, balão do usuário |
-| 🟪 | `violeta` / `magenta` | `#8B5CF6` / `#A21CAF` | previsão, brilho da barra lateral |
-| 🟢 | `bom` | `#34D399` | ar bom (≤ 15 µg/m³) |
-| 🟡 | `moderado` | `#FBBF24` | ar moderado (≤ 37,5) |
-| 🟠 | `ruim` | `#F97316` | ar ruim (≤ 75) |
-| 🔴 | `critico` | `#EF4444` | muito ruim · limite da OMS |
+| Token | Hex | Uso |
+|---|---|---|
+| `noite` | `#07090D` | fundo |
+| `ciano` | `#22B8D9` | série observada, destaques, mapa |
+| `azul` | `#2F7BF6` | item ativo, botão principal, balão do usuário |
+| `violeta` / `magenta` | `#8B5CF6` / `#A21CAF` | previsão, brilho da barra lateral |
+| `bom` | `#34D399` | ar bom (≤ 15 µg/m³) |
+| `moderado` | `#FBBF24` | ar moderado (≤ 37,5) |
+| `ruim` | `#F97316` | ar ruim (≤ 75) |
+| `critico` | `#EF4444` | muito ruim · limite da OMS |
 
-### 📱 Responsivo
+### Responsivo
 
 <p align="center"><img src="docs/img/celular.png" alt="Radar do Ar no celular: Painel, Previsão e Analista" width="92%"></p>
 
@@ -286,13 +382,13 @@ Todas as imagens abaixo são capturas do app rodando com os dados de demonstraç
 
 ---
 
-## 📄 Relatório PDF padronizado
+## Relatório PDF padronizado
 
 Todo relatório segue o **Modelo padrão Radar do Ar v1.0**: **10 páginas, sempre as mesmas seções na mesma ordem**,
 código único `RDA-AAAAMMDD-XXXXXX` em todas as páginas e **19 gráficos**. Gráfico sem dados vira uma caixa tracejada,
 para o layout nunca mudar. Gerado com **ReportLab** (Python puro: igual no Windows, Linux e Render).
 
-📥 **[Baixar o relatório de exemplo (PDF)](docs/relatorio-exemplo.pdf)**
+ **[Baixar o relatório de exemplo (PDF)](docs/relatorio-exemplo.pdf)**
 
 <p align="center"><img src="docs/img/pdf-paginas.png" alt="As 10 páginas do relatório padrão" width="100%"></p>
 
@@ -328,7 +424,7 @@ para o layout nunca mudar. Gerado com **ReportLab** (Python puro: igual no Windo
 
 ---
 
-## 🚀 Rodando localmente
+## Rodando localmente
 
 **Pré-requisitos:** Docker, Python 3.12+, Node 20+.
 
@@ -343,10 +439,10 @@ docker compose exec api python -m scripts.seed_demo   # 60 dias de dados de test
 
 | Serviço | URL |
 |---|---|
-| 🖥️ Dashboard (servido pela própria API a partir do build) | **http://localhost:8000** |
-| 🔥 Dashboard em modo dev (hot reload) | http://localhost:5173 |
-| ⚡ API + docs | http://localhost:8000/docs |
-| 💰 Consumo do agente | http://localhost:8000/agente/consumo |
+| Dashboard (servido pela própria API a partir do build) | **http://localhost:8000** |
+| Dashboard em modo dev (hot reload) | http://localhost:5173 |
+| API + docs | http://localhost:8000/docs |
+| Consumo do agente | http://localhost:8000/agente/consumo |
 
 <details>
 <summary><b>Sem Docker (desenvolvimento)</b></summary>
@@ -372,7 +468,7 @@ cd frontend && npm install && npm run dev
 
 ```bash
 cd backend
-pytest -q                                           # 38 testes, sem rede e sem token
+pytest -q                                           # 61 testes, sem rede e sem token
 python -m agent.evals.run_evals                     # Gemini real, ~11 mil tokens no total
 python -m agent.gemini_agent "Qual bairro está pior hoje?"
 ```
@@ -422,19 +518,19 @@ Quem manda `/start` entra na lista de assinantes automaticamente; não é precis
 
 ---
 
-## ☁️ Deploy no Render
+## Deploy no Render
 
 O repositório tem um **[`render.yaml`](render.yaml)** (Blueprint): no Render, vá em **New → Blueprint** e aponte para este repositório.
 
 ```mermaid
 flowchart LR
-    subgraph RENDER["☁️ Render"]
-        FE["🖥️ radar-frontend<br/><sub>Static Site</sub>"] --> API["⚡ radar-api<br/><sub>Web Service · Docker</sub>"]
-        W["⬇️ radar-ingestao<br/><sub>Background Worker</sub>"]
-        API & W --> DB[("🗄️ radar-db<br/><sub>Postgres</sub>")]
+    subgraph RENDER["Render"]
+        FE["radar-frontend<br/><sub>Static Site</sub>"] --> API["radar-api<br/><sub>Web Service · Docker</sub>"]
+        W["⬇ radar-ingestao<br/><sub>Background Worker</sub>"]
+        API & W --> DB[(" radar-db<br/><sub>Postgres</sub>")]
     end
-    HQ["📨 HiveMQ Cloud<br/><sub>MQTT TLS 8883</sub>"] --> W
-    ESP["🔧 ESP32"] --> HQ
+    HQ["HiveMQ Cloud<br/><sub>MQTT TLS 8883</sub>"] --> W
+    ESP["ESP32"] --> HQ
 ```
 
 | Diferença no Render | Como o projeto resolve |
@@ -451,21 +547,21 @@ flowchart LR
 
 ---
 
-## 🗂️ Estrutura do repositório
+## Estrutura do repositório
 
 ```
 radar_do_ar_iot/
-├── 📄 REGRAS_TOKENS.md          # regras de consumo mínimo de tokens
-├── 📄 REGRAS_AGENTE.md          # autonomia do agente e bastidores invisíveis
-├── ☁️ render.yaml               # Blueprint do Render
-├── 🐳 docker-compose.yml        # ambiente local completo
-├── 🔧 device/                   # C++ · firmware ESP32, Wokwi e simulador C++17 com MQTT próprio (sim/)
-├── 🐍 backend/
+├── REGRAS_TOKENS.md          # regras de consumo mínimo de tokens
+├── REGRAS_AGENTE.md          # autonomia do agente e bastidores invisíveis
+├── render.yaml               # Blueprint do Render
+├── docker-compose.yml        # ambiente local completo
+├── device/                   # C++ · firmware ESP32, Wokwi e simulador C++17 com MQTT próprio (sim/)
+├── backend/
 │   ├── ingestion/               # Sensor.Community, OpenAQ, INMET, MQTT, agendador
 │   ├── pipeline/                # normalização, agregados, anomalias
 │   ├── analytics/               # filtros, Mann-Kendall, bootstrap, previsão
 │   ├── agent/
-│   │   ├── harness/             # 🛡️ guardrails · cache · budget · router · memory
+│   │   ├── harness/             #  guardrails · cache · budget · router · memory
 │   │   │                        #    llm · compactor · verifier · retry · tracer · runner
 │   │   ├── evals/               # casos + ferramentas de dados fixos
 │   │   ├── tools.py             # 9 ferramentas que o Gemini pode chamar
@@ -476,15 +572,15 @@ radar_do_ar_iot/
 │   ├── alerts/                  # Telegram
 │   ├── db/                      # schema + modo Timescale/Postgres
 │   ├── scripts/seed_demo.py     # dados sintéticos para testar
-│   └── tests/                   # 38 testes
-├── ⚛️ frontend/                 # React + Vite + Tailwind + MapLibre + ECharts (responsivo)
-├── 🖼️ docs/                     # capturas do app e relatório PDF de exemplo
-└── ⚙️ .github/workflows/ci.yml  # lint, testes, build e evals
+│   └── tests/                   # 61 testes
+├── frontend/                 # React + Vite + Tailwind + MapLibre + ECharts (responsivo)
+├── docs/                     # capturas do app e relatório PDF de exemplo
+└── .github/workflows/ci.yml  # lint, testes, build e evals
 ```
 
 ---
 
-## 🔌 API
+## API
 
 | Método | Rota | Descrição |
 |:-:|---|---|
@@ -501,7 +597,7 @@ radar_do_ar_iot/
 
 ---
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [x] **1. Base de dados:** coletor Sensor.Community + schema Timescale/Postgres
 - [x] **2. Pipeline:** normalização, OpenAQ, INMET, agregados, anomalias
@@ -519,7 +615,7 @@ radar_do_ar_iot/
 
 ---
 
-## 🧭 Decisões técnicas
+## Decisões técnicas
 
 <details>
 <summary><b>Por que um harness em vez de deixar o SDK chamar as funções sozinho?</b></summary>

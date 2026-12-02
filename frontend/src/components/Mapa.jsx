@@ -7,7 +7,8 @@ import { COR, COR_CLASSE, classePM25 } from "../cores.js";
 // Mapa escuro em tela cheia, ao fundo, totalmente interativo (arrastar, zoom, girar com botão direito).
 // Sensores com halo pulsante; quando a "área do mapa" está ativa, a caixa visível vira filtro.
 const ESTILO = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
-export const VISTA_INICIAL = { center: [-46.63, -23.56], zoom: 10.6, pitch: 25, bearing: 0 };
+/** Vista inicial: o estado de São Paulo inteiro (50 cidades monitoradas). */
+export const VISTA_INICIAL = { center: [-48.2, -22.7], zoom: 6.4, pitch: 0, bearing: 0 };
 
 function geojson(sensores) {
   return {
@@ -20,6 +21,14 @@ function geojson(sensores) {
     })),
   };
 }
+
+/**
+ * Deslocamento (px) do centro do mapa para a área livre. No desktop (>= 1280 px) os painéis
+ * cobrem a esquerda, então toda movimentação de câmera (vista inicial, voar até cidade/sensor)
+ * usa ``offset`` para centralizar o alvo na metade direita. No celular não há deslocamento.
+ * (``setPadding`` foi descartado: com margem grande ele quebrava o cálculo de tiles.)
+ */
+export const deslocamento = () => [0, 0];
 
 export const limitesDe = (m) => {
   const b = m.getBounds();
@@ -37,7 +46,7 @@ export default function Mapa({ onTotal, onPronto, onMover, onClicarSensor }) {
 
   useEffect(() => {
     const m = new maplibregl.Map({
-      container: ref.current, style: ESTILO, ...VISTA_INICIAL, pitch: 35, bearing: -12,
+      container: ref.current, style: ESTILO, ...VISTA_INICIAL,
       attributionControl: { compact: true }, dragRotate: true, touchPitch: true,
       // celular: 1 dedo rola a página, 2 dedos movem o mapa
       cooperativeGestures: window.matchMedia("(pointer: coarse)").matches,
@@ -93,7 +102,7 @@ export default function Mapa({ onTotal, onPronto, onMover, onClicarSensor }) {
       });
 
       desenhar();
-      m.easeTo({ ...VISTA_INICIAL, duration: 4000 });
+      m.easeTo({ ...VISTA_INICIAL, offset: deslocamento(), duration: 2500 });
       cb.current.onPronto?.(m);
     });
 
