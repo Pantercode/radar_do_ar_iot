@@ -35,7 +35,11 @@ MAX_DIAS_HISTORICO = 92       # limite do endpoint de qualidade do ar
 
 #: variável da API -> métrica do projeto
 VARIAVEIS_AR = {"pm2_5": "pm25", "pm10": "pm10"}
-VARIAVEIS_CLIMA = {"temperature_2m": "temperatura", "relative_humidity_2m": "umidade", "precipitation": "chuva"}
+VARIAVEIS_CLIMA = {
+    "temperature_2m": "temperatura",
+    "relative_humidity_2m": "umidade",
+    "precipitation": "chuva",
+}
 
 
 def sensor_id(cidade: Cidade) -> str:

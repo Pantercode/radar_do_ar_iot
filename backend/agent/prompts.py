@@ -24,7 +24,7 @@ PUBLICOS = {
     "tecnico": dict(publico="técnico", frases=6, extra="\n- Cite teste, IC95% e erro do modelo."),
     # Telegram: o mais simples de todos, para quem não entende de estatística
     "telegram": dict(publico="leigo no celular", frases=3,
-                     extra="\n- Sem siglas, unidades ou estatística; diga bom, razoável ou ruim.\n- Sem emoji."),
+                     extra="\n- Sem sigla, unidade ou estatística.\n- Use só a 'classe' dos dados."),
 }
 
 SISTEMA = {nome: _BASE.format(**p) for nome, p in PUBLICOS.items()}

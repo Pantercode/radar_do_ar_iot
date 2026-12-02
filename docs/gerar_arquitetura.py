@@ -120,7 +120,7 @@ for tipo in ("cpp", "py", "sql", "js", "ia", "tg", "ext", "infra"):
 # ============================================================ 01 · FONTES
 Y1, H1 = 170, 150
 faixa(Y1, H1, "01", "FONTES", COR["cpp"])
-g, n = 18, 5
+g, n = 16, 6
 bw = (CW - g * (n - 1)) / n
 fx = [X0 + i * (bw + g) for i in range(n)]
 caixa(fx[0], Y1, bw, H1, "ESP32 físico", "Firmware · PlatformIO / Wokwi", "cpp",
@@ -133,6 +133,8 @@ caixa(fx[3], Y1, bw, H1, "OpenAQ v3", "Estações oficiais · 30 min", "ext",
       ["X-API-Key", "bbox", "60 req/min", "429"])
 caixa(fx[4], Y1, bw, H1, "INMET", "Estações automáticas · 1 h", "ext",
       ["temperatura", "umidade", "chuva", "vento"])
+caixa(fx[5], Y1, bw, H1, "Open-Meteo (CAMS)", "Modelo regional · 50 cidades · 1 h", "ext",
+      ["PM2.5", "PM10", "clima", "92 dias"])
 
 # ============================================================ 02 · INGESTÃO
 Y2, H2 = 400, 150
@@ -142,10 +144,10 @@ caixa(bx, Y2, bw2, H2, "Broker MQTT", "Mosquitto (local) · HiveMQ Cloud TLS 888
       ["MQTT 3.1.1", "radar/+/leituras", "QoS 0", "TLS", "Docker"])
 wx, ww = fx[2], X0 + CW - fx[2]
 caixa(wx, Y2, ww, H2, "Worker de ingestão", "ingestion/ · um coletor por fonte + consumidor MQTT", "py",
-      ["httpx", "paho-mqtt", "APScheduler", "Pydantic Leitura", "rate limit", "retry 429/5xx"])
+      ["httpx", "paho-mqtt", "APScheduler", "Pydantic Leitura", "cidade por coordenada", "retry 429/5xx"])
 for i in (0, 1):
     seta(fx[i] + bw / 2, Y1 + H1, fx[i] + bw / 2 if i == 0 else bx + bw2 * .75, Y2, "MQTT · JSON" if i == 0 else "")
-for i in (2, 3, 4):
+for i in (2, 3, 4, 5):
     seta(fx[i] + bw / 2, Y1 + H1, fx[i] + bw / 2, Y2, "HTTPS · JSON" if i == 3 else "")
 seta(bx + bw2, Y2 + 75, wx, Y2 + 75, "assina")
 
@@ -171,7 +173,7 @@ Y4, H4 = 840, 150
 faixa(Y4, H4, "04", "DADOS", COR["sql"])
 caixa(X0, Y4, CW, H4, "PostgreSQL 16 + TimescaleDB",
       "SQLAlchemy + psycopg · no Render: Postgres puro + materialized views (db/init.py escolhe sozinho)", "sql",
-      ["sensores", "leituras (hypertable)", "leituras_hora", "leituras_dia (continuous aggregates)",
+      ["sensores (50 cidades)", "leituras (hypertable)", "leituras_hora", "leituras_dia (continuous aggregates)",
        "anomalias", "relatorios (PDF em BYTEA)", "assinantes (Telegram)"])
 seta(X0 + CW / 2, Y3 + H3, X0 + CW / 2, Y4, "INSERT · SQL")
 
@@ -240,7 +242,7 @@ faixa(Y8, H8, "08", "INFRA", COR["infra"])
 caixa(X0, Y8, CW, H8, "Infraestrutura, qualidade e segurança",
       "um docker compose up sobe tudo localmente · Blueprint para o Render · segredos só no .env", "infra",
       ["Docker Compose", "GitHub Actions: ruff · pytest · build · evals", "Render: web · worker · static · postgres",
-       "61 testes", "evals 100%", ".env fora do Git", "Wokwi", "PlatformIO"])
+       "64 testes", "evals 100%", ".env fora do Git", "Wokwi", "PlatformIO"])
 
 svg.append("</svg>")
 destino = Path(__file__).parent / "img" / "arquitetura.svg"

@@ -14,6 +14,7 @@ GRUPOS: list[tuple[set[str], list[str]]] = [
       "melhorou", "compare", "comparar", "comparacao", "outubro", "novembro", "dezembro",
       "janeiro", "ano"}, ["serie_historica", "comparar_periodos"]),
     ({"bairro", "bairros", "ranking", "pior", "melhor", "onde"}, ["comparar_bairros"]),
+    ({"cidade", "cidades", "estado", "interior", "municipio", "municipios", "regiao"}, ["comparar_cidades"]),
     ({"pico", "picos", "anomalia", "anomalias", "anormal", "queimada", "queimadas",
       "fumaca"}, ["listar_anomalias"]),
     ({"amanha", "previsao", "prever", "proximos", "proximas", "vai", "futuro"},

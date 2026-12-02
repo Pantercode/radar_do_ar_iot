@@ -75,17 +75,34 @@ def listar_anomalias(horas: int = 24) -> dict:
     return {"horas": horas, "total": len(linhas), "eventos": linhas}
 
 
-def comparar_bairros(metrica: str = "pm25", dias: int = 7) -> dict:
+def _ranking(metrica: str, dias: int, cidade: str | None, nivel: str) -> dict:
+    """Ranking do pior para o melhor, com a chave do rótulo explícita (``bairro`` ou ``cidade``).
+
+    A chave explícita evita que o modelo chame uma cidade de bairro (bug real observado no bot).
+    """
     from analytics.dados import media_por_bairro
 
-    f = _filtro(metrica, None, dias)
+    f = _filtro(metrica, None, dias, cidade=cidade)
     ini, fim = f.periodo()
-    ranking = media_por_bairro(f, ini, fim)[:10]
-    for r in ranking:
+    ranking = []
+    for r in media_por_bairro(f, ini, fim, nivel=nivel)[:10]:
+        item = {nivel: r["bairro"], "media": r["media"], "sensores": r["sensores"]}
         if metrica == "pm25":
-            r["classe"] = classificar_pm25(r["media"])
+            item["classe"] = classificar_pm25(r["media"])
+        ranking.append(item)
     return {"metrica": metrica, "unidade": UNIDADES[metrica], "periodo": f"{ini}..{fim}",
+            "agrupado_por": nivel, "local": cidade or "estado de São Paulo",
             "ranking_pior_para_melhor": ranking}
+
+
+def comparar_bairros(metrica: str = "pm25", dias: int = 7, cidade: str = "São Paulo") -> dict:
+    """Ranking dos bairros (e pontos) de uma cidade; padrão: capital."""
+    return _ranking(metrica, dias, cidade, "bairro")
+
+
+def comparar_cidades(metrica: str = "pm25", dias: int = 7) -> dict:
+    """Ranking das cidades do estado de São Paulo."""
+    return _ranking(metrica, dias, None, "cidade")
 
 
 def prever_serie(metrica: str = "pm25", horizonte_dias: int = 1, bairro: str | None = None) -> dict:
@@ -145,9 +162,12 @@ FERRAMENTAS: list[Ferramenta] = [
                                         "default": 30}, "bairro": _B,
                 "comparacao": {"type": "STRING", "enum": ["periodo_anterior", "ano_anterior"],
                                "default": "periodo_anterior"}}, comparar_periodos),
-    Ferramenta("comparar_bairros", "Ranking de bairros do pior ao melhor em N dias.",
-               {"metrica": _M, "dias": {"type": "INTEGER", "minimum": 1, "maximum": 365,
-                                        "default": 7}}, comparar_bairros),
+    Ferramenta("comparar_bairros", "Ranking de bairros de uma cidade (padrão: capital) em N dias.",
+               {"metrica": _M, "dias": {"type": "INTEGER", "minimum": 1, "maximum": 365, "default": 7},
+                "cidade": {"type": "STRING", "default": "São Paulo"}}, comparar_bairros),
+    Ferramenta("comparar_cidades", "Ranking das cidades do estado de SP em N dias.",
+               {"metrica": _M, "dias": {"type": "INTEGER", "minimum": 1, "maximum": 365, "default": 7}},
+               comparar_cidades),
     Ferramenta("listar_anomalias", "Picos e eventos acima do limite nas últimas N horas.",
                {"horas": {"type": "INTEGER", "minimum": 1, "maximum": 168, "default": 24}},
                listar_anomalias),

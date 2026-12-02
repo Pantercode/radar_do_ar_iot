@@ -28,7 +28,7 @@ function geojson(sensores) {
  * usa ``offset`` para centralizar o alvo na metade direita. No celular não há deslocamento.
  * (``setPadding`` foi descartado: com margem grande ele quebrava o cálculo de tiles.)
  */
-export const deslocamento = () => [0, 0];
+export const deslocamento = () => (window.innerWidth >= 1280 ? [Math.round(window.innerWidth * 0.3), 0] : [0, 0]);
 
 export const limitesDe = (m) => {
   const b = m.getBounds();

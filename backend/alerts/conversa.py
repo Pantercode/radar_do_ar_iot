@@ -131,7 +131,9 @@ INTENCOES: list[tuple[str, re.Pattern[str]]] = [
     ("assinar", re.compile(r"(receber|quero|ativar|assinar|ligar).{0,20}(alerta|aviso|notifica)|^assinar$")),
     ("agora", re.compile(r"(como (esta|ta) o ar|qualidade do ar (agora|hoje)|ar agora|^agora$)")),
     ("ajuda", re.compile(r"^(ajuda|help|menu|opcoes|comandos)$|o que voce (faz|sabe)|como (funciona|usar)")),
-    ("obrigado", re.compile(r"^(obrigad[oa]|valeu|vlw|obg|brigad[oa]|show|perfeito|otimo|massa)( .*)?$")),
+    # agradecimento ou confirmação curta ("pronto", "ok"): não é pergunta, não vai à IA
+    ("obrigado", re.compile(r"^(obrigad[oa]|valeu|vlw|obg|brigad[oa]|show|perfeito|otimo|massa)( .*)?$"
+                            r"|^(ok|okay|pronto|certo|beleza|blz|entendi|combinado|ta bom|tudo certo|joia)$")),
 ]
 
 #: Comandos de barra continuam aceitos por compatibilidade (o menu de botões os substitui).

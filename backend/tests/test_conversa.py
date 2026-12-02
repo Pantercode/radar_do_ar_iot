@@ -24,6 +24,7 @@ def test_boas_vindas_se_apresenta_e_pergunta():
     ("quero receber alertas", "assinar"), (conversa.BOTAO_ALERTAS, "assinar"),
     ("parar alertas", "parar"), ("não quero mais avisos", "parar"), ("/parar", "parar"),
     ("ajuda", "ajuda"), ("o que você faz?", "ajuda"), ("valeu!", "obrigado"),
+    ("pronto", "obrigado"), ("ok", "obrigado"), ("beleza!", "obrigado"),
     ("qual bairro está pior hoje?", None), ("vai melhorar amanhã?", None),
 ])
 def test_intencoes(texto, esperado):

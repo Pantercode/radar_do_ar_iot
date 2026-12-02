@@ -26,13 +26,13 @@ Sensores públicos + ESP32 próprio → pipeline em Python → API em tempo real
 
 | Acurácia do agente | Tokens por pergunta | Testes do harness | Números sem fonte |
 |:---:|:---:|:---:|:---:|
-| **100%** (10/10 evals) | **1 114** (meta ≤ 2 500) | **61 passando** | **0** publicados |
+| **100%** (10/10 evals) | **1 114** (meta ≤ 2 500) | **64 passando** | **0** publicados |
 
 <sub>Resultado de <code>python -m agent.evals.run_evals</code> em 01/12/2026, com Gemini real e dados fixos.</sub>
 
 <br>
 
-**[Telas](#dashboard)** · **[Celular](#responsivo)** · **[Relatório PDF](#relatório-pdf-padronizado)** · **[Harness](#o-harness-do-agente-o-coração-do-projeto)** · **[Deploy](#deploy-no-render)**
+**[Telas](#dashboard)** · **[Celular](#responsivo)** · **[Telegram](#bot-do-telegram)** · **[Relatório PDF](#relatório-pdf-padronizado)** · **[Harness](#o-harness-do-agente-o-coração-do-projeto)** · **[Deploy](#deploy-no-render)**
 
 </div>
 
@@ -45,6 +45,7 @@ Sensores públicos + ESP32 próprio → pipeline em Python → API em tempo real
 - [O harness do agente](#o-harness-do-agente-o-coração-do-projeto)
 - [Regras de tokens](#regras-de-consumo-mínimo-de-tokens) · [Regras do agente](REGRAS_AGENTE.md)
 - [Dashboard](#dashboard) · [Responsivo](#responsivo)
+- [Bot do Telegram](#bot-do-telegram)
 - [Relatório PDF padronizado](#relatório-pdf-padronizado)
 - [Rodando localmente](#rodando-localmente)
 - [Deploy no Render](#deploy-no-render)
@@ -174,7 +175,7 @@ Resumo por camada:
 | ReportLab | 5.1 | geração do PDF padronizado (Python puro) |
 | matplotlib | 3.11 | os 19 gráficos do relatório |
 | Telethon | 1.46 | bot do Telegram pela rota MTProto |
-| pytest | 9.2 | 61 testes (sem rede e sem token) |
+| pytest | 9.2 | 64 testes (sem rede e sem token) |
 | ruff | 0.17 | lint (pyflakes, pycodestyle, isort, bugbear) |
 
 #### C++ (dispositivo)
@@ -382,6 +383,24 @@ Todas as imagens abaixo são capturas do app rodando com os dados de demonstraç
 
 ---
 
+## Bot do Telegram
+
+<p align="center"><img src="docs/img/telegram-bot.png" alt="Conversa real com o @Radariotbot no Telegram: bairro pior, previsão e ar agora, com o menu de botões" width="92%"></p>
+<p align="center"><sub>Captura real do <b>@Radariotbot</b> no Telegram Desktop (Unigram), conversando pela rota MTProto.</sub></p>
+
+| Recurso | Como funciona |
+|---|---|
+| **Saudação pelo horário** | "Bom dia", "Boa tarde" ou "Boa noite" pelo horário de Brasília, não pelo que o usuário digitou |
+| **Apresentação padrão** | "Eu sou o Radar do Ar, seu assistente de qualidade do ar. Estou aqui para te ajudar. O que você precisa?" |
+| **Menu de botões fixo** | ar agora, bairro pior, previsão, receber/parar alertas e ajuda, sem decorar comandos |
+| **Texto livre** | entende "como está o ar?", "quero receber alertas", "parar alertas", "obrigado", "pronto" |
+| **Linguagem para leigos** | sem siglas, sem unidades e sem estatística; classe do ar e o que fazer |
+| **Custo** | respostas padronizadas custam 0 tokens; só perguntas livres vão ao Analista |
+| **Assinatura automática** | o primeiro contato já assina os alertas; "parar alertas" desliga |
+| **Alertas automáticos** | aviso em linguagem simples quando o ar passa do limite da OMS ou tem um pico incomum |
+
+---
+
 ## Relatório PDF padronizado
 
 Todo relatório segue o **Modelo padrão Radar do Ar v1.0**: **10 páginas, sempre as mesmas seções na mesma ordem**,
@@ -468,7 +487,7 @@ cd frontend && npm install && npm run dev
 
 ```bash
 cd backend
-pytest -q                                           # 61 testes, sem rede e sem token
+pytest -q                                           # 64 testes, sem rede e sem token
 python -m agent.evals.run_evals                     # Gemini real, ~11 mil tokens no total
 python -m agent.gemini_agent "Qual bairro está pior hoje?"
 ```
@@ -572,7 +591,7 @@ radar_do_ar_iot/
 │   ├── alerts/                  # Telegram
 │   ├── db/                      # schema + modo Timescale/Postgres
 │   ├── scripts/seed_demo.py     # dados sintéticos para testar
-│   └── tests/                   # 61 testes
+│   └── tests/                   # 64 testes
 ├── frontend/                 # React + Vite + Tailwind + MapLibre + ECharts (responsivo)
 ├── docs/                     # capturas do app e relatório PDF de exemplo
 └── .github/workflows/ci.yml  # lint, testes, build e evals
@@ -610,7 +629,7 @@ radar_do_ar_iot/
 - [ ] ESP32 físico com PMS5003 ou SDS011
 - [x] Capturas do dashboard (desktop e celular) e PDF de exemplo neste README
 - [x] Simulador do ESP32 em C++ publicando no mapa
-- [ ] Bot do Telegram pela rota MTProto (aguardando `TELEGRAM_API_ID`/`HASH`)
+- [x] Bot do Telegram pela rota MTProto, testado no Telegram Desktop
 - [ ] GIF do dashboard e vídeo do Wokwi
 
 ---

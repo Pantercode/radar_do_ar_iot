@@ -193,13 +193,18 @@ def enviar_pendentes() -> int:
 
 
 # =================================================================== respostas
-#: Como traduzir a faixa de qualidade do ar para leigos: (como está, o que fazer).
+#: Como traduzir a faixa para leigos: (como está, comparação com a OMS, o que fazer).
+#: As faixas seguem os níveis da OMS 2021 (agent.tools.FAIXAS_PM25): "bom" é dentro do limite
+#: recomendado; a partir de "moderado" já está acima dele. O texto precisa ser coerente com isso.
 _FAIXAS_LEIGO = {
-    "bom": ("o ar está *bom*", "Ótimo momento para caminhar, correr ou levar as crianças ao parque."),
-    "moderado": ("o ar está *razoável*",
+    "bom": ("o ar está *bom*", "A poluição está dentro do limite recomendado pela Organização Mundial da Saúde.",
+            "Ótimo momento para caminhar, correr ou levar as crianças ao parque."),
+    "moderado": ("o ar está *razoável*", "A poluição está um pouco acima do recomendado pela Organização Mundial da Saúde.",
                  "Dá para sair normalmente. Quem tem asma ou alergia pode pegar mais leve nos exercícios."),
-    "ruim": ("o ar está *ruim*", "Evite exercícios pesados ao ar livre e mantenha as janelas mais fechadas."),
-    "muito ruim": ("o ar está *muito ruim*", "Se puder, fique em lugares fechados hoje."),
+    "ruim": ("o ar está *ruim*", "A poluição está bem acima do recomendado pela Organização Mundial da Saúde.",
+             "Evite exercícios pesados ao ar livre e mantenha as janelas mais fechadas."),
+    "muito ruim": ("o ar está *muito ruim*", "A poluição está muito acima do recomendado pela Organização Mundial da Saúde.",
+                   "Se puder, fique em lugares fechados hoje."),
 }
 
 
@@ -207,25 +212,15 @@ def _ar_agora() -> str:
     """Resposta padrão para "como está o ar agora?" (0 tokens).
 
     Usa a mesma ferramenta do Analista (``ultima_leitura``) e traduz o número para uma faixa
-    e uma comparação com o limite da OMS, sem expor valor nem unidade.
+    e uma frase sobre o limite da OMS coerente com ela, sem expor valor nem unidade.
     """
     from agent.tools import ultima_leitura  # import tardio: evita carregar o agente no worker à toa
 
     leitura = ultima_leitura()
     if "erro" in leitura:
         return "Ainda não tenho medições recentes. Tente de novo daqui a pouco."
-    como, dica = _FAIXAS_LEIGO.get(leitura.get("classe", ""), ("não consegui classificar o ar agora", ""))
-    limite = leitura.get("limite_oms_24h", 15)
-    proporcao = leitura["mediana"] / limite if limite else 0
-    if proporcao < 0.85:
-        comparacao = "abaixo do limite seguro"
-    elif proporcao <= 1:
-        comparacao = "perto, mas ainda dentro do limite seguro"
-    else:
-        comparacao = "acima do limite seguro"
-    return (f"Agora em São Paulo {como}.\n"
-            f"A poluição está {comparacao} recomendado pela Organização Mundial da Saúde.\n\n"
-            f"{dica}")
+    como, oms, dica = _FAIXAS_LEIGO.get(leitura.get("classe", ""), ("não consegui classificar o ar agora", "", ""))
+    return f"Agora em São Paulo {como}.\n{oms}\n\n{dica}"
 
 
 def _perguntar_ao_analista(chat_id: int, texto_msg: str) -> str:

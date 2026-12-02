@@ -25,7 +25,7 @@ DADOS = {
         "resultado": {"estimativa": -2.4, "ic95": [-3.9, -0.9], "confianca": "alta",
                       "motivo_confianca": "4 sensores e 30 dias de dados"},
     },
-    "comparar_bairros": lambda metrica="pm25", dias=7: {
+    "comparar_bairros": lambda metrica="pm25", dias=7, cidade="São Paulo": {
         "metrica": metrica, "unidade": "µg/m³",
         "ranking_pior_para_melhor": [
             {"bairro": "Mooca", "media": 21.4, "classe": "moderado"},
@@ -34,6 +34,11 @@ DADOS = {
             {"bairro": "Santana", "media": 13.8, "classe": "bom"},
             {"bairro": "Butantã", "media": 12.1, "classe": "bom"},
         ],
+    },
+    "comparar_cidades": lambda metrica="pm25", dias=7: {
+        "metrica": metrica, "unidade": "µg/m³", "agrupado_por": "cidade",
+        "ranking_pior_para_melhor": [{"cidade": "Ribeirão Preto", "media": 64.9, "classe": "ruim"},
+                                     {"cidade": "Campinas", "media": 26.4, "classe": "moderado"}],
     },
     "listar_anomalias": lambda horas=24: {
         "horas": horas, "total": 2,
