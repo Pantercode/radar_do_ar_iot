@@ -1,0 +1,84 @@
+"""Configuração central lida do .env (um único lugar para segredos e limites)."""
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+RAIZ = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=(RAIZ / ".env", ".env"), env_file_encoding="utf-8", extra="ignore"
+    )
+
+    # Gemini
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.8-flash"
+    # Reserva quando o principal esgota a cota diária (cada modelo tem cota própria)
+    gemini_modelos_reserva: str = "gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+    gemini_thinking_level: str = "low"
+
+    @property
+    def gemini_modelos(self) -> list[str]:
+        reserva = [m.strip() for m in self.gemini_modelos_reserva.split(",") if m.strip()]
+        return [self.gemini_model, *[m for m in reserva if m != self.gemini_model]]
+
+    # Orçamento de tokens — ver REGRAS_TOKENS.md
+    agente_max_tokens_entrada: int = 6000
+    agente_max_tokens_saida: int = 400
+    agente_max_passos_ferramenta: int = 4
+    agente_orcamento_diario_tokens: int = 300_000
+    agente_cache_ttl_s: int = 600
+    agente_turnos_historico: int = 3
+
+    # Fontes
+    openaq_api_key: str = ""
+    inmet_token: str = ""
+
+    # Telegram
+    telegram_token: str = ""
+    telegram_chat_id: str = ""
+    # MTProto (rota do app oficial) para redes que bloqueiam api.telegram.org — my.telegram.org/apps
+    telegram_api_id: int = 0
+    telegram_api_hash: str = ""
+    telegram_proxy: str = ""        # ex.: http://usuario:senha@proxy:8080 (redes que bloqueiam o Telegram)
+
+    # Infra
+    database_url: str = "postgresql+psycopg://radar:radar@localhost:5432/radar"
+    mqtt_host: str = "localhost"
+    mqtt_port: int = 1883
+    mqtt_user: str = ""
+    mqtt_pass: str = ""
+    mqtt_tls: bool = False          # true no HiveMQ Cloud (porta 8883)
+    cidade_padrao: str = "São Paulo"
+    # Origens do frontend liberadas no CORS (separadas por vírgula)
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+
+    @field_validator("telegram_api_id", mode="before")
+    @classmethod
+    def _id_vazio(cls, v):
+        return 0 if v in ("", None) else v  # TELEGRAM_API_ID= vazio no .env = não configurado
+
+    @field_validator("database_url")
+    @classmethod
+    def _driver_psycopg(cls, v: str) -> str:
+        # Render entrega postgres:// ou postgresql:// — o SQLAlchemy precisa do driver explícito
+        for prefixo in ("postgres://", "postgresql://"):
+            if v.startswith(prefixo):
+                return "postgresql+psycopg://" + v[len(prefixo):]
+        return v
+
+    # Área de coleta (bounding box de São Paulo por padrão)
+    bbox_lat_min: float = -23.80
+    bbox_lat_max: float = -23.35
+    bbox_lon_min: float = -46.85
+    bbox_lon_max: float = -46.35
+
+    var_dir: Path = RAIZ / "backend" / "var"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

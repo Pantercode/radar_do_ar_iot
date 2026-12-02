@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply font-sans text-texto antialiased lg:overflow-hidden; -webkit-tap-highlight-color: transparent; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  ::selection { background: rgba(34, 184, 217, 0.35); }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 9px; }
+}
+
+@layer components {
+  /* Vidro escuro: o mapa aparece borrado por trás dos cards */
+  .vidro {
+    @apply rounded-2xl border border-borda shadow-vidro backdrop-blur-xl;
+    background: linear-gradient(160deg, rgba(24,28,36,0.82), rgba(12,14,19,0.72));
+  }
+  .vidro-hover { @apply transition duration-300 hover:-translate-y-0.5 hover:border-white/15; }
+  .vidro-hover:hover { box-shadow: 0 18px 50px -12px rgba(0,0,0,.9), 0 0 0 1px rgba(34,184,217,.12),
+                                   inset 0 1px 0 rgba(255,255,255,.08); }
+
+  .rotulo { @apply text-[11px] uppercase tracking-[0.08em] text-suave font-medium; }
+
+  .pilula {
+    @apply inline-flex items-center gap-2 h-8 px-3 rounded-full text-xs font-medium border
+           backdrop-blur-md transition hover:brightness-125;
+  }
+  .pilula-ciano    { @apply pilula text-ciano bg-ciano/10 border-ciano/25; }
+  .pilula-verde    { @apply pilula text-bom bg-bom/10 border-bom/25; }
+  .pilula-ambar    { @apply pilula text-moderado bg-moderado/10 border-moderado/25; }
+  .pilula-vermelha { @apply pilula text-critico bg-critico/10 border-critico/30; }
+  .pilula-neutra   { @apply pilula text-texto/80 bg-white/5 border-borda; }
+
+  .seletor {
+    @apply h-8 rounded-lg border border-borda bg-white/5 px-3 text-xs text-texto backdrop-blur-md
+           focus:outline-none focus:ring-2 focus:ring-ciano/40 hover:bg-white/10 transition cursor-pointer;
+  }
+  .seletor option { background: #11141A; }
+
+  .esqueleto {
+    @apply rounded-md;
+    background: linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.10) 50%, rgba(255,255,255,.04) 75%);
+    background-size: 200% 100%;
+    animation: brilhar 1.6s linear infinite;
+  }
+  @keyframes brilhar { 0% { background-position: 200% 0 } 100% { background-position: -200% 0 } }
+
+  .texto-brilho { text-shadow: 0 0 18px rgba(34,184,217,.45); }
+}
+
+/* Popups do MapLibre no tema escuro */
+.maplibregl-popup-content { background: rgba(17,20,26,.95) !important; color: #E8ECF1; border-radius: 12px !important;
+  border: 1px solid rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.6) !important; font-size: 12px; }
+.maplibregl-popup-tip { border-top-color: rgba(17,20,26,.95) !important; border-bottom-color: rgba(17,20,26,.95) !important; }
+.maplibregl-ctrl-attrib { background: rgba(0,0,0,.4) !important; color: #8A93A3 !important; }
+.maplibregl-ctrl-attrib a { color: #8A93A3 !important; }
+
+/* Barra de navegação inferior (celular): rolagem horizontal sem barra visível */
+.sem-barra { scrollbar-width: none; }
+.sem-barra::-webkit-scrollbar { display: none; }

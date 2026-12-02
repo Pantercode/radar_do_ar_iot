@@ -1,0 +1,35 @@
+# Segredos — NUNCA versionar
+.env
+.env.*
+!.env.example
+device/include/secrets.h
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Harness do agente (traces e cache locais)
+backend/var/
+
+# Relatórios gerados
+backend/reports/saida/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+
+# PlatformIO
+device/.pio/
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.idea/

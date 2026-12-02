@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "author": "Radar do Ar",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -95, "left": 160, "attrs": { "temperature": "24.5", "humidity": "58" } },
+    { "type": "wokwi-potentiometer", "id": "pm", "top": 60, "left": 180, "attrs": { "value": "600" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:GND", "esp:GND.2", "black", [] ],
+    [ "dht:SDA", "esp:15", "green", [] ],
+    [ "pm:VCC", "esp:3V3", "red", [] ],
+    [ "pm:GND", "esp:GND.1", "black", [] ],
+    [ "pm:SIG", "esp:34", "orange", [] ]
+  ],
+  "dependencies": {}
+}

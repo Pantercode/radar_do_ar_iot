@@ -1,0 +1,64 @@
+# Ambiente LOCAL completo: TimescaleDB + Mosquitto + API + ingestão + frontend
+# Uso: cp .env.example .env && docker compose up -d
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    environment:
+      POSTGRES_USER: radar
+      POSTGRES_PASSWORD: radar
+      POSTGRES_DB: radar
+    ports: ["5432:5432"]
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U radar"]
+      interval: 5s
+      retries: 10
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    ports: ["1883:1883"]
+    volumes: [./infra/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro]
+
+  api:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://radar:radar@db:5432/radar
+      MQTT_HOST: mqtt
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  ingestao:
+    build: ./backend
+    command: python -m ingestion.scheduler
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://radar:radar@db:5432/radar
+      MQTT_HOST: mqtt
+      MQTT_PORT: "1883"
+      MQTT_TLS: "false"
+    depends_on:
+      db: { condition: service_healthy }
+      mqtt: { condition: service_started }
+
+  # Simulador do ESP32 em C++ (compilado com g++ no build). Publica no Mosquitto como o firmware.
+  esp32-sim:
+    build: ./device/sim
+    command: ["--host", "mqtt", "--intervalo", "10", "--dispositivos", "4"]
+    depends_on:
+      mqtt: { condition: service_started }
+    restart: unless-stopped
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    environment:
+      API_PROXY: http://api:8000
+    ports: ["5173:5173"]
+    volumes: [./frontend:/app, /app/node_modules]
+    depends_on: [api]
+
+volumes:
+  dbdata:

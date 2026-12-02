@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - name: Testes (harness com LLM falso — sem rede, sem token)
+        run: pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run build
+
+  # Eval com o Gemini de verdade: só quando o agente muda (custa tokens)
+  evals:
+    needs: backend
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Mudou algo no agente?
+        id: mudou
+        run: |
+          if git diff --name-only HEAD~1 HEAD | grep -qE '^backend/agent/|^REGRAS_TOKENS.md'; then
+            echo "sim=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.mudou.outputs.sim == 'true'
+        with: { python-version: "3.12", cache: pip }
+      - if: steps.mudou.outputs.sim == 'true'
+        run: pip install -e .
+      - name: Eval (acurácia ≥ 95% e ≤ 2 500 tokens/pergunta)
+        if: steps.mudou.outputs.sim == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m agent.evals.run_evals --saida evals.json
+      - uses: actions/upload-artifact@v4
+        if: steps.mudou.outputs.sim == 'true' && always()
+        with: { name: evals, path: backend/evals.json }

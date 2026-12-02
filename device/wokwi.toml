@@ -1,0 +1,8 @@
+[wokwi]
+version = 1
+firmware = ".pio/build/esp32dev/firmware.bin"
+elf = ".pio/build/esp32dev/firmware.elf"
+diagram = "wokwi/diagram.json"
+
+# No Wokwi para VS Code o gateway privado já vem ligado: o ESP32 simulado alcança a sua
+# máquina pelo nome host.wokwi.internal (MQTT_HOST padrão em include/config.h).

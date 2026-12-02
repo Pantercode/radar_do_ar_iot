@@ -1,0 +1,90 @@
+# Blueprint do Render — Dashboard > New > Blueprint > aponte para este repositório.
+# Segredos (sync: false) são pedidos na criação e NUNCA ficam no Git.
+#
+# Diferenças do ambiente local:
+# - Postgres do Render não tem TimescaleDB → o schema entra em modo "postgres" (db/init.py)
+# - Render não expõe TCP 1883 → MQTT via broker gerenciado com TLS (ex.: HiveMQ Cloud, 8883)
+# - Disco efêmero → PDFs ficam no Postgres (BYTEA)
+
+databases:
+  - name: radar-db
+    databaseName: radar
+    user: radar
+    plan: free            # o free expira em 30 dias; use basic-256mb para manter
+
+services:
+  # ---------------------------------------------------------------- API
+  - type: web
+    name: radar-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /saude
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: radar-db, property: connectionString }
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: GEMINI_THINKING_LEVEL
+        value: low
+      - key: GEMINI_MODELOS_RESERVA
+        value: gemini-3.5-flash-lite,gemini-3.1-flash-lite
+      - key: AGENTE_MAX_TOKENS_SAIDA
+        value: "400"
+      - key: AGENTE_ORCAMENTO_DIARIO_TOKENS
+        value: "300000"
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false       # ex.: https://radar-frontend.onrender.com
+
+  # ------------------------------------------------- ingestão + alertas
+  # Background worker não tem plano free no Render (starter é o menor).
+  - type: worker
+    name: radar-ingestao
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerCommand: python -m ingestion.scheduler
+    plan: starter
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: radar-db, property: connectionString }
+      - key: OPENAQ_API_KEY
+        sync: false
+      - key: INMET_TOKEN
+        sync: false
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: MQTT_HOST
+        sync: false       # ex.: xxxx.s1.eu.hivemq.cloud
+      - key: MQTT_PORT
+        value: "8883"
+      - key: MQTT_TLS
+        value: "true"
+      - key: MQTT_USER
+        sync: false
+      - key: MQTT_PASS
+        sync: false
+
+  # ------------------------------------------------------------ frontend
+  - type: web
+    name: radar-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_HOST
+        fromService: { type: web, name: radar-api, property: host }
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
